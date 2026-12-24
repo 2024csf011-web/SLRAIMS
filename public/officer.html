@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Dashboard | Student Rights AI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(160deg, #071426, #172554, #581c87);
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    padding: 20px 0 35px;
+}
+
+.logo span {
+    font-size: 50px;
+}
+
+.logo h2 {
+    margin-top: 10px;
+    font-size: 23px;
+}
+
+.logo p {
+    color: #cbd5e1;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.sidebar a {
+    display: block;
+    color: #e2e8f0;
+    padding: 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #ffffff20;
+}
+
+.sidebar a.active {
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+    color: #172554;
+    font-weight: bold;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4338ca, #9333ea);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #172554, #4338ca, #9333ea);
+    color: white;
+    padding: 38px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px #4338ca30;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero h2 span {
+    color: #facc15;
+}
+
+.hero p {
+    line-height: 1.8;
+    color: #e0e7ff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    padding: 25px;
+    border-radius: 17px;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 6px 18px #00000015;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+}
+
+.stat span {
+    font-size: 30px;
+}
+
+.stat h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.blue {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+}
+
+.purple {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+}
+
+.orange {
+    background: linear-gradient(135deg, #ea580c, #f59e0b);
+}
+
+.green {
+    background: linear-gradient(135deg, #047857, #10b981);
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #7c3aed;
+}
+
+#search {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    margin: 3px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+}
+
+.progress-btn {
+    background: #ea580c;
+}
+
+.resolve-btn {
+    background: #059669;
+}
+
+.close-btn {
+    background: #dc2626;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th {
+    background: #172554;
+    color: white;
+    padding: 16px 12px;
+    text-align: left;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.assigned {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.in_progress {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.resolved {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.message {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.message.success {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #020617aa;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    width: 680px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.detail {
+    padding: 15px;
+    background: #f1f5f9;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    display: block;
+    color: #4338ca;
+    margin-bottom: 7px;
+}
+
+.detail div {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    resize: vertical;
+    margin: 15px 0;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .profile {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #4338CA;
+    --portal-photo: url('/images/professional/officer.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><link rel="stylesheet" href="/css/dashboard-v2.css"><link rel="stylesheet" href="/css/welcome-v3.css"><link rel="stylesheet" href="/css/modern-phase1.css"><link rel="stylesheet" href="/css/live-search.css"></head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+        <h2>Student Rights AI</h2>
+        <p>Grievance Officer Portal</p>
+    </div>
+
+    <a href="#dashboard" class="active"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+    <a href="#complaints"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Assigned Complaints</a>
+    <a href="#profile"><i class="fa-solid fa-user" aria-hidden="true"></i> My Profile</a>
+    <a href="#" id="logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a>
+
+<a href="activity-center.html"><i class="fa-solid fa-bell"></i> Activity Center</a></aside>
+
+<main class="main" id="dashboard">
+
+    <header class="header">
+
+        <div>
+            <h1>Officer Dashboard</h1>
+            <p>Student Support & Grievance Management</p>
+        </div>
+
+        <div class="avatar" id="avatar">O</div>
+
+    </header>
+
+    <section class="hero">
+
+        <h2>Welcome, <span id="officerName">Officer</span>!</h2>
+
+        <p>
+            Manage assigned student complaints, investigate
+            grievances and provide fair and timely resolutions.
+        </p>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat blue">
+            <span><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+            <h2 id="total">—</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="stat purple">
+            <span><i class="fa-solid fa-thumbtack" aria-hidden="true"></i></span>
+            <h2 id="assigned">—</h2>
+            <p>Assigned Complaints</p>
+        </div>
+
+        <div class="stat orange">
+            <span><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+            <h2 id="inProgress">—</h2>
+            <p>In Progress</p>
+        </div>
+
+        <div class="stat green">
+            <span>✓</span>
+            <h2 id="resolved">—</h2>
+            <p>Resolved Complaints</p>
+        </div>
+
+    </section>
+
+    <section class="panel" id="complaints">
+
+        <h2><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Assigned Complaints</h2>
+
+        <div id="message" class="message" hidden></div>
+
+        <div class="filters">
+
+            <input type="search" id="search"
+                placeholder="Search complaints or students...">
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="assigned">Assigned</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+            </select>
+
+            <button class="primary" onclick="loadDashboard()">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel" id="profile">
+
+        <h2><i class="fa-solid fa-user" aria-hidden="true"></i> My Profile</h2>
+
+        <div class="profile">
+
+            <div class="detail">
+                <strong>Full Name</strong>
+                <div id="profileName"></div>
+            </div>
+
+            <div class="detail">
+                <strong>Officer ID</strong>
+                <div id="profileId"></div>
+            </div>
+
+            <div class="detail">
+                <strong>Email Address</strong>
+                <div id="profileEmail"></div>
+            </div>
+
+            <div class="detail">
+                <strong>Department</strong>
+                <div id="profileDepartment"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Student Legal Rights Assistant AI Management System
+        | Multan University of Science and Technology
+    </footer>
+
+</main>
+
+<div class="modal" id="detailsModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Complaint Details</h2>
+            <button class="close-btn"
+                onclick="closeModal('detailsModal')">✕</button>
+        </div>
+
+        <div id="detailsBody"></div>
+
+    </div>
+
+</div>
+
+<div class="modal" id="resolveModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Resolve Complaint</h2>
+            <button class="close-btn"
+                onclick="closeModal('resolveModal')">✕</button>
+        </div>
+
+        <p>Enter complete resolution remarks for the student.</p>
+
+        <textarea id="resolution"
+            placeholder="Describe how the complaint was resolved..."></textarea>
+
+        <button class="resolve-btn" id="submitResolution"
+            onclick="submitResolution()">
+            ✓ Submit Resolution
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const token = sessionStorage.getItem("token");
+
+let user = null;
+
+try {
+    user = JSON.parse(sessionStorage.getItem("user") || "null");
+} catch (error) {
+    user = null;
+}
+
+let complaints = [];
+let selectedComplaint = null;
+
+function escapeHTML(value) {
+
+    const element = document.createElement("div");
+
+    element.textContent = String(value ?? "");
+
+    return element.innerHTML;
+
+}
+
+function showMessage(text, type = "") {
+
+    const message = document.getElementById("message");
+
+    message.hidden = false;
+    message.className = "message " + type;
+    message.textContent = text;
+
+}
+
+async function api(path, method = "GET", body = null) {
+
+    const options = {
+
+        method,
+
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        }
+
+    };
+
+    if (body !== null) {
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(path, options);
+
+    if (response.status === 401 || response.status === 403) {
+
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
+
+        window.location.replace("login.html");
+
+        throw new Error("Session expired or access denied.");
+
+    }
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+
+        throw new Error(data.message || "Request failed.");
+
+    }
+
+    return data;
+
+}
+
+function loadProfile() {
+
+    const name = user.full_name || "Officer";
+
+    document.getElementById("officerName").textContent = name;
+
+    document.getElementById("avatar").textContent =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("profileName").textContent = name;
+
+    document.getElementById("profileId").textContent =
+        user.roll_no || "N/A";
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "N/A";
+
+    document.getElementById("profileDepartment").textContent =
+        user.department || "N/A";
+
+}
+
+async function loadDashboard() {
+
+    try {
+
+        const [statsData, complaintData] = await Promise.all([
+
+            api("/api/officer/stats"),
+
+            api("/api/officer/my-complaints")
+
+        ]);
+
+        const stats = statsData.stats || {};
+
+        document.getElementById("total").textContent =
+            stats.total ?? 0;
+
+        document.getElementById("assigned").textContent =
+            stats.assigned ?? 0;
+
+        document.getElementById("inProgress").textContent =
+            stats.in_progress ?? 0;
+
+        document.getElementById("resolved").textContent =
+            stats.resolved ?? 0;
+
+        complaints = complaintData.complaints || [];
+
+        renderComplaints();
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+
+    }
+
+}
+
+function renderComplaints() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    const filter = document.getElementById("statusFilter").value;
+
+    const filtered = complaints.filter(c => {
+
+        const text = [
+            c.id,
+            c.title,
+            c.student_name,
+            c.category
+        ].join(" ").toLowerCase();
+
+        return text.includes(search) &&
+            (!filter || c.status === filter);
+
+    });
+
+    const table = document.getElementById("complaintTable");
+
+    if (!filtered.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6"
+                    style="text-align:center;padding:30px;">
+                    No assigned complaints found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML = filtered.map(c => {
+
+        const id = Number(c.id);
+
+        const statusClass = [
+            "assigned", "in_progress", "resolved"
+        ].includes(c.status) ? c.status : "";
+
+        return `
+            <tr>
+
+                <td>#${escapeHTML(c.id)}</td>
+
+                <td>
+                    <strong>${escapeHTML(c.student_name)}</strong>
+                    <br>
+                    <small>${escapeHTML(c.student_roll_no)}</small>
+                </td>
+
+                <td>${escapeHTML(c.title)}</td>
+
+                <td>${escapeHTML(c.category)}</td>
+
+                <td>
+                    <span class="badge ${statusClass}">
+                        ${escapeHTML(
+                            String(c.status).replace(/_/g, " ")
+                        )}
+                    </span>
+                </td>
+
+                <td>
+
+                    <button class="primary"
+                        onclick="viewComplaint(${id})">
+                        View
+                    </button>
+
+                    ${c.status === "assigned" ? `
+                        <button class="progress-btn"
+                            onclick="startComplaint(${id})">
+                            In Progress
+                        </button>
+                    ` : ""}
+
+                    ${["assigned", "in_progress"].includes(c.status) ? `
+                        <button class="resolve-btn"
+                            onclick="openResolve(${id})">
+                            Resolve
+                        </button>
+                    ` : ""}
+
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+function viewComplaint(id) {
+
+    const c = complaints.find(item => Number(item.id) === id);
+
+    if (!c) return;
+
+    const fields = [
+
+        ["Complaint ID", "#" + c.id],
+        ["Student Name", c.student_name],
+        ["Roll Number", c.student_roll_no],
+        ["Email", c.student_email],
+        ["Department", c.student_department],
+        ["Title", c.title],
+        ["Category", c.category],
+        ["Description", c.description],
+        ["Status", c.status],
+        ["Resolution", c.resolution || "Not resolved yet"]
+
+    ];
+
+    document.getElementById("detailsBody").innerHTML =
+        fields.map(([label, value]) => `
+
+            <div class="detail">
+                <strong>${escapeHTML(label)}</strong>
+                <div>${escapeHTML(value ?? "N/A")}</div>
+            </div>
+
+        `).join("");
+
+    document.getElementById("detailsModal").style.display = "flex";
+
+}
+
+async function startComplaint(id) {
+
+    if (!confirm("Move this complaint to In Progress?")) return;
+
+    try {
+
+        const data = await api(
+            `/api/officer/${id}/status`,
+            "PUT",
+            { status: "in_progress" }
+        );
+
+        showMessage(data.message, "success");
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+
+    }
+
+}
+
+function openResolve(id) {
+
+    selectedComplaint = id;
+
+    document.getElementById("resolution").value = "";
+
+    document.getElementById("resolveModal").style.display = "flex";
+
+}
+
+async function submitResolution() {
+
+    const remarks = document.getElementById("resolution")
+        .value.trim();
+
+    if (!remarks) {
+
+        alert("Please enter resolution remarks.");
+
+        return;
+
+    }
+
+    if (!Number.isSafeInteger(selectedComplaint)) return;
+
+    const button = document.getElementById("submitResolution");
+
+    button.disabled = true;
+
+    try {
+
+        const data = await api(
+            `/api/officer/${selectedComplaint}/status`,
+            "PUT",
+            {
+                status: "resolved",
+                resolution: remarks
+            }
+        );
+
+        closeModal("resolveModal");
+
+        showMessage(data.message, "success");
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+}
+
+function closeModal(id) {
+
+    document.getElementById(id).style.display = "none";
+
+}
+
+document.getElementById("search")
+    .addEventListener("input", renderComplaints);
+
+document.getElementById("statusFilter")
+    .addEventListener("change", renderComplaints);
+
+document.getElementById("logout")
+    .addEventListener("click", event => {
+
+        event.preventDefault();
+
+        sessionStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+
+        window.location.replace("login.html");
+
+    });
+
+if (!token || !user || user.role !== "officer") {
+
+    window.location.replace("login.html");
+
+} else {
+
+    loadProfile();
+
+    loadDashboard();
+
+}
+
+</script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/professional-ui.js"></script><script src="/js/dashboard-v2.js"></script><script src="/js/welcome-v3.js"></script><script src="/js/modern-phase1.js"></script><script src="/js/live-search.js"></script></body>
+</html>

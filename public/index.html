@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students Legal Rights Assistant AI Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #163451;
+    --portal-photo: url('/images/professional/campus.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><style id="amanullah-profile-style">
+
+.am-profile {
+    padding: 75px 24px;
+    background: #f1f5f9;
+}
+
+.am-profile-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.am-profile-heading h2 {
+    font-size: 36px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.am-profile-heading p {
+    color: #64748b;
+}
+
+.am-profile-card {
+    box-sizing: border-box;
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns:  minmax(220px, 285px) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    border-radius: 28px;
+    background: linear-gradient(135deg,#071426,#172554,#0e344a);
+    color: #fff;
+    box-shadow: 0 20px 55px rgba(15,23,42,.22);
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.am-profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 65px rgba(15,23,42,.30);
+}
+
+.am-photo-area {
+    padding: 7px;
+    border-radius: 24px;
+    background: linear-gradient(145deg,#38bdf8,#2563eb,#fbbf24);
+}
+
+.am-photo {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 18px;
+}
+
+.am-profile-content .am-role {
+    color: #7dd3fc;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.am-profile-content h2 {
+    color: white;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 12px 0;
+}
+
+.am-profile-content h2 span {
+    color: #fbbf24;
+}
+
+.am-profile-content .am-university {
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.am-profile-content .am-roll {
+    color: #93c5fd;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.am-profile-content .am-bio {
+    color: #e2e8f0;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.am-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.am-skills span {
+    padding: 8px 12px;
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+    color: #e0f2fe;
+    font-size: 12px;
+}
+
+.am-contact {
+    border-top: 1px solid #ffffff30;
+    padding-top: 18px;
+    margin-top: 22px;
+}
+
+.am-contact h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.am-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #bae6fd;
+    text-decoration: none;
+    font-size: 14px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.am-contact a:hover {
+    color: white;
+}
+
+.am-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.am-actions .am-email-btn,
+.am-actions .am-linkedin-btn {
+    padding: 13px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    justify-content: center;
+}
+
+.am-actions .am-email-btn {
+    background: #2563eb;
+}
+
+.am-actions .am-linkedin-btn {
+    background: #0369a1;
+}
+
+html.modern-dark .am-profile {
+    background: #0f172a;
+}
+
+html.modern-dark .am-profile-heading h2 {
+    color: #f8fafc;
+}
+
+html.modern-dark .am-profile-heading p {
+    color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+    .am-profile {
+        padding: 45px 15px;
+    }
+
+    .am-profile-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 25px;
+    }
+
+    .am-photo-area {
+        width: min(230px, 100%);
+        margin: auto;
+    }
+
+    .am-photo {
+        height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .am-profile-card {
+        transition: none;
+    }
+
+    .am-profile-card:hover {
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Student Rights AI</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#rights">Student Rights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button class="login-btn" data-module="login">
+                    Login
+                </button>
+
+                <button class="register-btn" data-module="register">
+                    Register
+                </button>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="fa-solid fa-shield-halved"></i>
+                Your Rights, Our Priority
+            </span>
+
+            <h1>
+                Students Legal Rights
+                <span>Assistant AI</span>
+                Management System
+            </h1>
+
+            <p>
+                Empowering students through legal awareness,
+                AI-powered guidance, and a secure complaint
+                management platform.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="window.location.href='register.html'">
+                    Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button class="secondary-btn" onclick="window.location.href='ai-assistant.html'">
+                    <i class="fa-solid fa-headset"></i>
+                    Ask AI Assistant
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="legal-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <div class="floating-card card-one">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Student Protection</span>
+            </div>
+
+            <div class="floating-card card-two">
+                <i class="fa-solid fa-headset"></i>
+                <span>AI Legal Guidance</span>
+            </div>
+
+            <div class="floating-card card-three">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Complaint Tracking</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Bar -->
+    <section class="features-bar">
+
+        <div class="feature-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Student Privacy</h3>
+            <p>Protected personal information</p>
+        </div>
+
+        <div class="feature-item">
+            <i class="fa-solid fa-headset"></i>
+            <h3>AI Assistant</h3>
+            <p>Student rights guidance</p>
+        </div>
+
+        <div class="feature-item">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Legal Awareness</h3>
+            <p>Understand your rights</p>
+        </div>
+
+        <div class="feature-item">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <h3>Complaint Support</h3>
+            <p>Submit and track complaints</p>
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+
+        <div class="about-visual">
+            <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT OUR PROJECT</span>
+
+            <h2>Empowering Students Through Technology</h2>
+
+            <p>
+                The Students Legal Rights Assistant AI Management
+                System is a web-based academic project designed
+                to help students understand their rights and
+                access information about university policies.
+            </p>
+
+            <p>
+                The system provides an AI assistant, complaint
+                management, student dashboards, and administrative
+                support in one centralized platform.
+            </p>
+
+            <a href="#services" class="primary-btn">
+                Explore Our Services
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+
+        <div class="section-heading">
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2>Our Services</h2>
+            <p>One platform for student rights and complaint management.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3>AI Legal Assistant</h3>
+                <p>
+                    Ask questions about student rights and
+                    receive guidance based on verified information.
+                </p>
+                <button class="service-link" data-module="chatbot">
+                    Ask AI
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3>Student Rights</h3>
+                <p>
+                    Explore student rights, responsibilities,
+                    and university policies.
+                </p>
+                <a href="#rights" class="service-link">
+                    Learn More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <h3>Submit Complaint</h3>
+                <p>
+                    Report academic or administrative issues
+                    through an organized complaint system.
+                </p>
+                <button class="service-link" data-module="complaint">
+                    Submit Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h3>Track Complaint</h3>
+                <p>
+                    View the current status and progress
+                    of your submitted complaints.
+                </p>
+                <button class="service-link" data-module="tracking">
+                    Track Status
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>Grievance Support</h3>
+                <p>
+                    Get support from authorized grievance
+                    officers for complaint resolution.
+                </p>
+                <button class="service-link" data-module="officer">
+                    Get Support
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3>Student Feedback</h3>
+                <p>
+                    Share your experience and feedback
+                    to help improve student services.
+                </p>
+                <button class="service-link" data-module="feedback">
+                    Give Feedback
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Student Rights Section -->
+    <section class="rights section" id="rights">
+
+        <div class="section-heading">
+            <span class="section-tag">KNOW YOUR RIGHTS</span>
+            <h2>Student Rights Awareness</h2>
+            <p>
+                Important areas of student protection and awareness.
+            </p>
+        </div>
+
+        <div class="rights-grid">
+
+            <div class="right-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Education</h3>
+                <p>Access to fair and inclusive learning opportunities.</p>
+            </div>
+
+            <div class="right-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Safety</h3>
+                <p>A safe and respectful educational environment.</p>
+            </div>
+
+            <div class="right-card">
+                <i class="fa-solid fa-lock"></i>
+                <h3>Privacy</h3>
+                <p>Responsible handling of personal information.</p>
+            </div>
+
+            <div class="right-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Fair Treatment</h3>
+                <p>Respectful and non-discriminatory treatment.</p>
+            </div>
+
+            <div class="right-card">
+                <i class="fa-solid fa-comment-dots"></i>
+                <h3>Grievance</h3>
+                <p>Access to appropriate complaint procedures.</p>
+            </div>
+
+            <div class="right-card">
+                <i class="fa-solid fa-circle-info"></i>
+                <h3>Information</h3>
+                <p>Access to relevant academic rules and policies.</p>
+            </div>
+
+        </div>
+
+        <p class="legal-notice">
+            This platform provides general educational guidance.
+            Specific rights and procedures depend on applicable
+            laws and verified university policies.
+            It is not a substitute for professional legal advice.
+        </p>
+
+    </section>
+
+
+    <!-- How It Works Section -->
+    <section class="workflow section">
+
+        <div class="section-heading">
+            <span class="section-tag">SIMPLE PROCESS</span>
+            <h2>How It Works</h2>
+        </div>
+
+        <div class="workflow-grid">
+
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <i class="fa-solid fa-user-plus"></i>
+                <h3>Create Account</h3>
+                <p>Register as a student.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <i class="fa-solid fa-headset"></i>
+                <h3>Ask AI Assistant</h3>
+                <p>Get information about student rights.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <i class="fa-solid fa-file-pen"></i>
+                <h3>Submit Complaint</h3>
+                <p>Report your issue to the system.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">04</span>
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Track Resolution</h3>
+                <p>Follow your complaint progress.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+
+        <h2>Know Your Rights. Protect Your Future.</h2>
+
+        <p>
+            Take the first step towards a more informed
+            and supported student experience.
+        </p>
+
+        <button class="primary-btn" onclick="window.location.href='register.html'">
+            Join Our Platform
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </section>
+
+
+    <!-- Personal Profile Section -->
+<section class="am-profile section" id="amanullah-profile">
+
+    <div class="am-profile-heading">
+        <h2>About Me</h2>
+        <p>Computer Science &amp; Technology</p>
+    </div>
+
+    <article class="am-profile-card">
+
+        <div class="am-photo-area">
+            <img src="images/team/amanullah.jpeg"
+                 alt="Amanullah Mukhtiar"
+                 class="am-photo">
+        </div>
+
+        <div class="am-profile-content">
+
+            <span class="am-role">Computer Science Student</span>
+
+            <h2>Amanullah <span>Mukhtiar</span></h2>
+
+            <p class="am-university">
+                Multan University of Science and Technology
+            </p>
+
+            <p class="am-roll">2024-CS-F011</p>
+
+            <p class="am-bio">
+                Passionate about Artificial Intelligence,
+                Web Development, Data Science and Software
+                Engineering. Interested in developing innovative
+                digital solutions for real-world problems.
+            </p>
+
+            <div class="am-skills">
+                <span>Artificial Intelligence</span>
+                <span>Web Development</span>
+                <span>Data Science</span>
+                <span>Software Engineering</span>
+            </div>
+
+            <div class="am-contact">
+                <h3>Connect with Me</h3>
+
+                <a href="mailto:2024csf011@multanust.edu.pk">
+                    <i class="fa-solid fa-envelope"></i>
+                    2024csf011@multanust.edu.pk
+                </a>
+
+                <a href="https://www.linkedin.com/in/amanullahsurbana/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin"></i>
+                    linkedin.com/in/amanullahsurbana
+                </a>
+
+                <div class="am-actions">
+                    <a class="am-email-btn"
+                       href="mailto:2024csf011@multanust.edu.pk">
+                        Contact Me
+                    </a>
+
+                    <a class="am-linkedin-btn"
+                       href="https://www.linkedin.com/in/amanullahsurbana/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+                </div>
+<div class="am-extra-actions">
+
+    <button type="button" id="amCopyEmail">
+        <i class="fa-solid fa-copy"></i>
+        Copy Email
+    </button>
+
+    <a href="/amanullah.vcf" download>
+        <i class="fa-solid fa-address-card"></i>
+        Save Contact
+    </a>
+
+</div>
+
+<p id="amCopyStatus" role="status" aria-live="polite"></p>
+<div class="am-qr-card" style="
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+    margin-top:15px;
+    border:1px solid #ffffff30;
+    border-radius:16px;
+    background:#ffffff0d;">
+
+    <img src="/images/amanullah-qr.png"
+         alt="Scan to open Amanullah's LinkedIn profile"
+         style="width:120px;height:120px;border-radius:10px;">
+
+    <div style="flex:1;min-width:150px;">
+        <h3 style="color:white;">Scan &amp; Connect</h3>
+
+        <p style="color:#cbd5e1;line-height:1.6;">
+            Scan this QR code to connect with me on LinkedIn.
+        </p>
+
+        <a href="/images/amanullah-qr.png" download>
+            Download QR Code
+        </a>
+    </div>
+</div>
+            </div>
+
+        </div>
+    </article>
+</section>
+
+
+    <!-- Footer Section -->
+    <footer class="footer" id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h3>
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    Student Rights AI
+                </h3>
+
+                <p>
+                    An academic project focused on student
+                    rights awareness, AI assistance, and
+                    complaint management.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#rights">Student Rights</a>
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>University Information</h3>
+
+                <p>
+                    <i class="fa-solid fa-building-columns"></i>
+                    Multan University of Science and Technology
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-laptop-code"></i>
+                    Department of Computer Science
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Instructor: Sir Luqman
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-book"></i>
+                    Course: Web Technology
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentYear">2026</span>
+                Students Legal Rights Assistant AI Management System.
+                Academic Project.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <!-- Floating AI Chat Button -->
+    <button class="floating-chat" id="chatButton"
+            data-module="chatbot" aria-label="Open AI Assistant">
+
+        <i class="fa-solid fa-headset"></i>
+
+    </button>
+
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop"
+            aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+    <!-- Notification Message -->
+    <div class="toast" id="toast" role="status"></div>
+
+
+    <!-- JavaScript File -->
+    <script src="js/script.js"></script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/professional-ui.js"></script><style id="am-contact-upgrade">
+
+.am-extra-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.am-extra-actions button,
+.am-extra-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 18px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 0;
+    transition: .2s ease;
+}
+
+.am-extra-actions button:hover,
+.am-extra-actions a:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+}
+
+#amCopyStatus {
+    color: #86efac;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.am-actions a:focus-visible,
+.am-extra-actions a:focus-visible,
+.am-extra-actions button:focus-visible {
+    outline: 3px solid #7dd3fc;
+    outline-offset: 4px;
+}
+
+@media(max-width:480px) {
+    .am-actions,
+    .am-extra-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.getElementById("amCopyEmail");
+    const status = document.getElementById("amCopyStatus");
+
+    if (!button || !status) return;
+
+    button.addEventListener("click", async function () {
+
+        try {
+            await navigator.clipboard.writeText(
+                "2024csf011@multanust.edu.pk"
+            );
+
+            status.textContent = "Email copied successfully!";
+        } catch (error) {
+            status.textContent = "Please copy the displayed email manually.";
+        }
+    });
+});
+</script>
+</body>
+</html>

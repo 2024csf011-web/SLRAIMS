@@ -1,0 +1,59 @@
+﻿#studentWhatsAppSettings {
+    margin: 25px 0;
+    padding: 25px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 16px;
+    color: #14532d;
+}
+
+#studentWhatsAppSettings h2 {
+    color: #15803d;
+    margin-bottom: 10px;
+}
+
+#studentWhatsAppSettings label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+}
+
+#waPhone {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #86efac;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+#studentWhatsAppSettings .wa-consent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#waSave {
+    background: #128c7e;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    padding: 14px 22px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#waSave:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#waResult {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+html.modern-dark #studentWhatsAppSettings {
+    background: #052e16;
+    color: #dcfce7;
+    border-color: #166534;
+}

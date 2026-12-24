@@ -1,0 +1,75 @@
+﻿.whatsapp-panel {
+    margin-top: 20px;
+    padding: 22px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 14px;
+    color: #14532d;
+}
+
+.wa-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.wa-heading > i {
+    font-size: 42px;
+    color: #16a34a;
+}
+
+.wa-heading h3 {
+    margin: 0 0 5px;
+    color: #15803d;
+}
+
+.wa-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+#waInformation {
+    padding: 12px;
+    background: rgba(22,163,74,.09);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+#waSendButton {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg,#16a34a,#128c7e);
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#waSendButton:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+#waSendButton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.whatsapp-panel small {
+    display: block;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+html.modern-dark .whatsapp-panel {
+    background: #052e16;
+    border-color: #166534;
+    color: #dcfce7;
+}
+
+html.modern-dark .wa-heading h3 {
+    color: #4ade80;
+}

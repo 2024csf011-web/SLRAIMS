@@ -1,0 +1,59 @@
+﻿.complaint-identity {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid #2563eb;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.complaint-identity h3 {
+    color: #1e40af;
+    margin-bottom: 8px;
+}
+
+.complaint-identity label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.complaint-identity input,
+.complaint-identity select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #0f172a;
+}
+
+.complaint-identity small {
+    display: block;
+    color: #475569;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+.complaint-identity [hidden] {
+    display: none !important;
+}
+
+html.modern-dark .complaint-identity {
+    background: #172554;
+    border-color: #3b82f6;
+    color: #e2e8f0;
+}
+
+html.modern-dark .complaint-identity h3,
+html.modern-dark .complaint-identity small {
+    color: #bfdbfe;
+}
+
+html.modern-dark .complaint-identity input,
+html.modern-dark .complaint-identity select {
+    background: #0f172a;
+    color: white;
+    border-color: #475569;
+}

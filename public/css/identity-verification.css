@@ -1,0 +1,68 @@
+﻿.identity-verification {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #0f172a;
+}
+
+.identity-verification h3 {
+    color: #1d4ed8;
+    margin-bottom: 12px;
+}
+
+.identity-verification label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.identity-verification input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.identity-verification .verify-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+#verifyIdentityBtn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+#verifyIdentityBtn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.identity-success {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+html.modern-dark .identity-verification {
+    background: #172554;
+    color: #e2e8f0;
+    border-color: #3b82f6;
+}
+
+html.modern-dark .identity-verification h3 {
+    color: #93c5fd;
+}

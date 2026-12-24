@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | Student Rights AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #0d2038;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(
+                180deg, #0d2038, #1b426c
+            );
+            color: white;
+            padding: 25px 18px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #ffffff30;
+        }
+
+        .logo-icon {
+            font-size: 48px;
+            color: #eab744;
+        }
+
+        .logo h2 {
+            font-size: 21px;
+            margin: 10px 0;
+        }
+
+        .logo p {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .menu-title {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 28px 12px 12px;
+        }
+
+        .sidebar a,
+        .sidebar button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar button:hover,
+        .sidebar a.active {
+            background: #eab744;
+            color: #0d2038;
+        }
+
+        .logout {
+            margin-top: 30px;
+            background: #ffffff15 !important;
+        }
+
+        .logout:hover {
+            background: #dc2626 !important;
+            color: white !important;
+        }
+
+        /* Main Content */
+
+        .main {
+            margin-left: 260px;
+            min-height: 100vh;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #0d2038;
+            color: #eab744;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        /* Welcome Banner */
+
+        .welcome {
+            background: linear-gradient(
+                120deg, #0d2038, #1b426c
+            );
+            color: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h1 span {
+            color: #eab744;
+        }
+
+        .welcome p {
+            color: #dce6f2;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .welcome button {
+            margin-top: 22px;
+            background: #eab744;
+            color: #0d2038;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Statistics */
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000008;
+            border-left: 4px solid #1b426c;
+        }
+
+        .stat-card:nth-child(2) {
+            border-left-color: #eab744;
+        }
+
+        .stat-card:nth-child(3) {
+            border-left-color: #2563eb;
+        }
+
+        .stat-card:nth-child(4) {
+            border-left-color: #16a34a;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Quick Services */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000008;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #00000015;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: #edf2f7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+        }
+
+        .service-card button {
+            margin-top: 18px;
+            background: #0d2038;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .service-card button:hover {
+            background: #eab744;
+            color: #0d2038;
+        }
+
+        /* Profile */
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000008;
+            margin-bottom: 30px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .profile-item {
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-item label {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .profile-item p {
+            font-weight: bold;
+        }
+
+        /* Recent Complaints */
+
+        .recent {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .recent-header h2 {
+            font-size: 23px;
+        }
+
+        .view-all {
+            background: #eab744;
+            color: #0d2038;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            background: #0d2038;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .assigned,
+        .in_progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #64748b;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #0d2038;
+            margin-bottom: 10px;
+        }
+
+        .error-message {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .services {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 18px;
+                flex-wrap: wrap;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .services,
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #1D4ED8;
+    --portal-photo: url('/images/professional/student.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><link rel="stylesheet" href="/css/notifications.css"><link rel="stylesheet" href="/css/student-whatsapp.css"><link rel="stylesheet" href="/css/dashboard-v2.css"><link rel="stylesheet" href="/css/welcome-v3.css"><link rel="stylesheet" href="/css/modern-phase1.css"><link rel="stylesheet" href="/css/live-search.css"></head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+
+            <h2>Student Rights AI</h2>
+
+            <p>Student Portal</p>
+
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="student.html" class="active">
+            <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+        </a>
+
+        <a href="#profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i> My Profile
+        </a>
+
+        <a href="complaint.html">
+            <i class="fa-solid fa-file-pen" aria-hidden="true"></i> Submit Complaint
+        </a>
+
+        <a href="my-complaints.html">
+            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Complaints
+        </a>
+
+        <div class="menu-title">STUDENT SERVICES</div>
+
+        <button onclick="window.location.href='/ai-assistant.html'">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i> AI Assistant
+        </button>
+
+        <button onclick="comingSoon('Student Rights')">
+            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Student Rights
+        </button>
+
+        <button onclick="window.location.href='/university-policies.html'">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i> University Policies
+        </button>
+
+        <button onclick="window.location.href='/feedback.html'">
+            ⭐ Feedback
+        </button>
+
+        <button class="logout" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout
+        </button>
+
+    <a href="activity-center.html"><i class="fa-solid fa-bell"></i> Activity Center</a></aside>
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>Student Dashboard</h2>
+
+            <div class="user-info">
+
+                <div class="avatar" id="avatar">
+                    S
+                </div>
+
+                <div>
+
+                    <strong id="headerName">
+                        Student
+                    </strong>
+
+                    <p>Student Account</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- Welcome Section -->
+
+            <section class="welcome">
+
+                <h1>
+                    Welcome,
+                    <span id="welcomeName">Student</span>!
+                </h1>
+
+                <p>
+                    Know your rights, raise your concerns,
+                    track your complaints and get assistance
+                    through the Students Legal Rights
+                    Assistant AI Management System.
+                </p>
+
+                <button onclick="openComplaint()">
+                    + Submit New Complaint
+                </button>
+
+            </section>
+
+            <!-- Statistics -->
+
+            <h2 class="section-title">
+                Complaint Overview
+            </h2>
+
+            <div id="dashboardError"
+                 class="error-message">
+            </div>
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+
+                    <h2 id="totalComplaints">—</h2>
+
+                    <p>Total Complaints</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+
+                    <h2 id="pendingComplaints">—</h2>
+
+                    <p>Pending Complaints</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
+
+                    <h2 id="progressComplaints">—</h2>
+
+                    <p>In Progress / Assigned</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+
+                    <h2 id="resolvedComplaints">—</h2>
+
+                    <p>Resolved Complaints</p>
+
+                </div>
+
+            </section>
+
+            <!-- Quick Services -->
+
+            <h2 class="section-title">
+                Quick Services
+            </h2>
+
+            <section class="services">
+
+                <div class="service-card">
+
+                    <div class="service-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+
+                    <h3>AI Legal Assistant</h3>
+
+                    <p>
+                        Ask questions about student rights
+                        and university policies.
+                    </p>
+
+                    <button onclick="window.location.href='/ai-assistant.html'">
+                        Ask AI Assistant
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></div>
+
+                    <h3>Submit Complaint</h3>
+
+                    <p>
+                        Report academic, administrative
+                        or other university-related issues.
+                    </p>
+
+                    <button onclick="openComplaint()">
+                        Submit Complaint
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+
+                    <h3>Track Complaint</h3>
+
+                    <p>
+                        View your submitted complaints
+                        and monitor their current status.
+                    </p>
+
+                    <button onclick="openMyComplaints()">
+                        Track Status
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+
+                    <h3>Student Rights</h3>
+
+                    <p>
+                        Learn about your academic,
+                        educational and institutional rights.
+                    </p>
+
+                    <button onclick="window.location.href='/student-rights.html'">
+                        View Rights
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+
+                    <h3>University Policies</h3>
+
+                    <p>
+                        Access university rules,
+                        regulations and official policies.
+                    </p>
+
+                    <button onclick="window.location.href='/university-policies.html'">
+                        View Policies
+                    </button>
+
+                </div>
+
+                <div class="service-card">
+
+                    <div class="service-icon">⭐</div>
+
+                    <h3>Give Feedback</h3>
+
+                    <p>
+                        Share your experience and help
+                        improve student support services.
+                    </p>
+
+                    <button onclick="window.location.href='/feedback.html'">
+                        Give Feedback
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Complaints -->
+
+            <section class="recent">
+
+                <div class="recent-header">
+
+                    <h2>Recent Complaints</h2>
+
+                    <a href="my-complaints.html"
+                       class="view-all">
+                        View All Complaints
+                    </a>
+
+                </div>
+
+                <div id="complaintList">
+
+                    <div class="empty-state">
+
+                        <span><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+
+                        <h3>Loading Complaints...</h3>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Student Profile -->
+
+            <section class="profile-card" id="profile">
+
+                <h2 class="section-title">
+                    My Profile
+                </h2>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+
+                        <label>Full Name</label>
+
+                        <p id="profileName">—</p>
+
+                    </div>
+
+                    <div class="profile-item">
+
+                        <label>Roll Number</label>
+
+                        <p id="profileRoll">—</p>
+
+                    </div>
+
+                    <div class="profile-item">
+
+                        <label>Email Address</label>
+
+                        <p id="profileEmail">—</p>
+
+                    </div>
+
+                    <div class="profile-item">
+
+                        <label>Department</label>
+
+                        <p id="profileDepartment">—</p>
+
+                    </div>
+
+                    <div class="profile-item">
+
+                        <label>Account Role</label>
+
+                        <p id="profileRole">Student</p>
+
+                    </div>
+
+                    <div class="profile-item">
+
+                        <label>University</label>
+
+                        <p>
+                            Multan University of
+                            Science and Technology
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+
+                <p>
+                    Students Legal Rights Assistant
+                    AI Management System
+                </p>
+
+                <p>
+                    Department of Computer Science
+                </p>
+
+                <p>
+                    Multan University of Science and Technology
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        // Clear Login Session
+
+        function clearSession() {
+
+            sessionStorage.removeItem("token");
+
+            sessionStorage.removeItem("user");
+
+            window.location.replace("login.html");
+
+        }
+
+
+        // Check Login Session
+
+        function loadDashboard() {
+
+            const token =
+                sessionStorage.getItem("token");
+
+            const savedUser =
+                sessionStorage.getItem("user");
+
+            if (!token || !savedUser) {
+
+                clearSession();
+
+                return;
+
+            }
+
+            let user;
+
+            try {
+
+                user = JSON.parse(savedUser);
+
+            } catch (error) {
+
+                clearSession();
+
+                return;
+
+            }
+
+            if (!user || user.role !== "student") {
+
+                clearSession();
+
+                return;
+
+            }
+
+            // Display Student Information
+
+            const name =
+                user.full_name || "Student";
+
+            document.getElementById("headerName")
+                .textContent = name;
+
+            document.getElementById("welcomeName")
+                .textContent = name;
+
+            document.getElementById("avatar")
+                .textContent = name.charAt(0).toUpperCase();
+
+            document.getElementById("profileName")
+                .textContent = name;
+
+            document.getElementById("profileRoll")
+                .textContent = user.roll_no || "—";
+
+            document.getElementById("profileEmail")
+                .textContent = user.email || "—";
+
+            document.getElementById("profileDepartment")
+                .textContent = user.department || "—";
+
+            document.getElementById("profileRole")
+                .textContent = "Student";
+
+            // Load Complaint Data
+
+            loadComplaintStats(token);
+
+            loadRecentComplaints(token);
+
+        }
+
+
+        // Display Error Message
+
+        function showDashboardError(text) {
+
+            const errorBox =
+                document.getElementById("dashboardError");
+
+            errorBox.textContent = text;
+
+            errorBox.style.display = "block";
+
+        }
+
+
+        // Load Live Complaint Statistics
+
+        async function loadComplaintStats(token) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/complaints/stats",
+                    {
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                if (response.status === 401 ||
+                    response.status === 403) {
+
+                    clearSession();
+
+                    return;
+
+                }
+
+                const data = await response.json();
+
+                if (!response.ok ||
+                    !data.success ||
+                    !data.stats) {
+
+                    throw new Error("Unable to load statistics.");
+
+                }
+
+                const stats = data.stats;
+
+                document.getElementById("totalComplaints")
+                    .textContent = Number(stats.total || 0);
+
+                document.getElementById("pendingComplaints")
+                    .textContent = Number(stats.pending || 0);
+
+                document.getElementById("progressComplaints")
+                    .textContent =
+                        Number(stats.in_progress || 0) +
+                        Number(stats.assigned || 0);
+
+                document.getElementById("resolvedComplaints")
+                    .textContent = Number(stats.resolved || 0);
+
+            } catch (error) {
+
+                console.error("Statistics error:", error);
+
+                showDashboardError(
+                    "Unable to load complaint statistics. Please refresh the page."
+                );
+
+            }
+
+        }
+
+
+        // Load Recent Complaints
+
+        async function loadRecentComplaints(token) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/complaints/my-complaints",
+                    {
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                if (response.status === 401 ||
+                    response.status === 403) {
+
+                    clearSession();
+
+                    return;
+
+                }
+
+                const data = await response.json();
+
+                if (!response.ok ||
+                    !data.success ||
+                    !Array.isArray(data.complaints)) {
+
+                    throw new Error("Unable to load complaints.");
+
+                }
+
+                const complaints = data.complaints;
+
+                // Update progress count from actual records
+
+                document.getElementById("progressComplaints")
+                    .textContent = complaints.filter(
+                        complaint =>
+                            complaint.status === "assigned" ||
+                            complaint.status === "in_progress"
+                    ).length;
+
+                // Display latest five complaints
+
+                const recentComplaints = [...complaints]
+                    .sort((a, b) => Number(b.id) - Number(a.id))
+                    .slice(0, 5);
+
+                displayComplaints(recentComplaints);
+
+            } catch (error) {
+
+                console.error("Complaint error:", error);
+
+                document.getElementById("complaintList")
+                    .innerHTML = `
+                        <div class="empty-state">
+                            <span>⚠</span>
+                            <h3>Unable to Load Complaints</h3>
+                            <p>Please refresh the page.</p>
+                        </div>
+                    `;
+
+            }
+
+        }
+
+
+        // Display Complaints in Table
+
+        function displayComplaints(complaints) {
+
+            const container =
+                document.getElementById("complaintList");
+
+            container.replaceChildren();
+
+            if (complaints.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span>📂</span>
+                        <h3>No Complaints Yet</h3>
+                        <p>
+                            Your submitted complaints
+                            will appear here.
+                        </p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            const tableContainer =
+                document.createElement("div");
+
+            tableContainer.className = "table-container";
+
+            const table =
+                document.createElement("table");
+
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+            `;
+
+            const tbody =
+                document.createElement("tbody");
+
+            complaints.forEach(complaint => {
+
+                const row =
+                    document.createElement("tr");
+
+                addCell(row, "#" + complaint.id);
+
+                addCell(row, complaint.title);
+
+                addCell(row, complaint.category);
+
+                const statusCell =
+                    document.createElement("td");
+
+                const statusBadge =
+                    document.createElement("span");
+
+                const allowedStatuses = [
+                    "pending",
+                    "assigned",
+                    "in_progress",
+                    "resolved",
+                    "rejected"
+                ];
+
+                const status = allowedStatuses.includes(
+                    complaint.status
+                ) ? complaint.status : "unknown";
+
+                statusBadge.className =
+                    "status " + status;
+
+                statusBadge.textContent =
+                    formatStatus(status);
+
+                statusCell.appendChild(statusBadge);
+
+                row.appendChild(statusCell);
+
+                addCell(
+                    row,
+                    formatDate(complaint.created_at)
+                );
+
+                tbody.appendChild(row);
+
+            });
+
+            table.appendChild(tbody);
+
+            tableContainer.appendChild(table);
+
+            container.appendChild(tableContainer);
+
+        }
+
+
+        // Create Safe Table Cell
+
+        function addCell(row, value) {
+
+            const cell =
+                document.createElement("td");
+
+            cell.textContent = value ?? "—";
+
+            row.appendChild(cell);
+
+        }
+
+
+        // Format Complaint Status
+
+        function formatStatus(status) {
+
+            const labels = {
+
+                pending: "Pending",
+
+                assigned: "Assigned",
+
+                in_progress: "In Progress",
+
+                resolved: "Resolved",
+
+                rejected: "Rejected"
+
+            };
+
+            return labels[status] || "Unknown";
+
+        }
+
+
+        // Format Date
+
+        function formatDate(value) {
+
+            if (!value) {
+
+                return "—";
+
+            }
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+
+                return "—";
+
+            }
+
+            return date.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        // Open Complaint Page
+
+        function openComplaint() {
+
+            window.location.href = "complaint.html";
+
+        }
+
+
+        // Open My Complaints Page
+
+        function openMyComplaints() {
+
+            window.location.href = "my-complaints.html";
+
+        }
+
+
+        // Upcoming Modules
+
+        function comingSoon(feature) {
+
+            alert(
+                feature +
+                " module will be available soon."
+            );
+
+        }
+
+
+        // Logout
+
+        function logout() {
+
+            const confirmed = confirm(
+                "Are you sure you want to logout?"
+            );
+
+            if (confirmed) {
+
+                clearSession();
+
+            }
+
+        }
+
+
+        // Load Dashboard
+
+        loadDashboard();
+
+    </script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/notifications.js"></script><script src="/js/professional-ui.js"></script><script src="/js/student-whatsapp.js"></script><script src="/js/dashboard-v2.js"></script><script src="/js/welcome-v3.js"></script><script src="/js/modern-phase1.js"></script><script src="/js/live-search.js"></script></body>
+</html>
+

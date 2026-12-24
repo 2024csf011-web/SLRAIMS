@@ -1,0 +1,153 @@
+﻿#liveTracker {
+    margin: 25px 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.tracker-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.tracker-controls input,
+.tracker-controls select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 150px;
+}
+
+#trackerRefresh {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.tracker-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 5px 20px rgba(15,23,42,.06);
+    overflow-wrap: anywhere;
+}
+
+.tracker-card h3 {
+    margin: 10px 0;
+}
+
+.tracker-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.tracker-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tracker-assigned {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.tracker-in_progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tracker-resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tracker-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tracker-timeline {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.tracker-step {
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border-top: 4px solid #94a3b8;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tracker-step.completed {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #22c55e;
+}
+
+.tracker-step.current {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #2563eb;
+}
+
+.tracker-step.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #dc2626;
+}
+
+.tracker-card details {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+.tracker-card details p {
+    white-space: pre-wrap;
+}
+
+.tracker-card summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+html.modern-dark #liveTracker,
+html.modern-dark .tracker-card {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+@media(max-width:700px) {
+    .tracker-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    #liveTracker {
+        padding: 15px;
+    }
+
+    .tracker-controls {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,178 @@
+﻿#professionalReport {
+    margin: 20px 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(15,23,42,.08);
+}
+
+.report-brand {
+    padding: 35px 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#0f2747,#1d4ed8);
+    color: white;
+}
+
+.report-university {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.report-brand h2 {
+    margin: 20px 0 10px;
+    color: white;
+}
+
+.report-brand p {
+    margin: 8px 0;
+    color: #dbeafe;
+}
+
+.report-information {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    padding: 25px;
+}
+
+.report-information > div {
+    background: #f1f5f9;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.report-information strong {
+    color: #2563eb;
+}
+
+.report-information p {
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 25px 20px;
+}
+
+.report-actions button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#saveReportPDF {
+    background: #dc2626;
+}
+
+#printReport {
+    background: #2563eb;
+}
+
+#downloadReportCSV {
+    background: #059669;
+}
+
+.report-actions button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.report-notice {
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+}
+
+html.modern-dark #professionalReport {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+html.modern-dark .report-information > div {
+    background: #334155;
+}
+
+@media(max-width:700px) {
+    .report-information {
+        grid-template-columns: 1fr;
+    }
+
+    .report-actions {
+        flex-direction: column;
+    }
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    html, body {
+        background: white !important;
+        color: black !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .sidebar, .topbar, nav,
+    button, .report-actions,
+    #modern-theme-toggle,
+    #notificationWidget {
+        display: none !important;
+    }
+
+    main, .main-content, .content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+    }
+
+    #professionalReport {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .report-brand {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .table-container {
+        overflow: visible !important;
+    }
+
+    table {
+        width: 100% !important;
+        font-size: 10pt !important;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    th, td {
+        padding: 7px !important;
+        border: 1px solid #cbd5e1 !important;
+        overflow-wrap: anywhere;
+    }
+}

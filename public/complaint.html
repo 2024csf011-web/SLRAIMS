@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint | Student Rights AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2f6;
+            color: #0d2038;
+        }
+
+        /* Header */
+
+        header {
+            background: #0d2038;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #eab744;
+        }
+
+        .back-btn {
+            background: #eab744;
+            color: #0d2038;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #ffd36b;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #0d2038, #1b426c);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .banner h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .banner h1 span {
+            color: #eab744;
+        }
+
+        .banner p {
+            color: #dce6f2;
+            line-height: 1.8;
+        }
+
+        /* Complaint Form */
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .form-card h2 {
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            outline: none;
+            color: #0d2038;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1b426c;
+            box-shadow: 0 0 0 3px rgba(27,66,108,0.1);
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .counter {
+            text-align: right;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .notice {
+            background: #fff8e5;
+            border-left: 4px solid #eab744;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            flex: 1;
+            background: #0d2038;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #eab744;
+            color: #0d2038;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #e2e8f0;
+            color: #0d2038;
+            padding: 16px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* Messages */
+
+        .message {
+            display: none;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px auto;
+                padding: 15px;
+            }
+
+            .banner,
+            .form-card {
+                padding: 22px;
+            }
+
+            .banner h1 {
+                font-size: 26px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #C2410C;
+    --portal-photo: url('/images/professional/complaints.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><link rel="stylesheet" href="/css/notifications.css"><link rel="stylesheet" href="/css/complaint-identity.css"></head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="logo">
+            <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span> Student Rights AI
+        </div>
+
+        <a href="student.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- Welcome Banner -->
+
+        <section class="banner">
+
+            <h1>
+                Submit a <span>Complaint</span>
+            </h1>
+
+            <p>
+                Raise your concerns through the student
+                complaint management system. Provide clear
+                and accurate information about your issue.
+            </p>
+
+        </section>
+
+
+        <!-- Complaint Form -->
+
+        <section class="form-card">
+
+            <h2>New Complaint</h2>
+
+            <p class="subtitle">
+                Fill in the following details to submit
+                your complaint.
+            </p>
+
+            <div id="message" class="message"
+                 role="status" aria-live="polite"></div>
+
+            <form id="complaintForm">
+
+                <!-- Complaint Title -->
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Complaint Title
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter a short title for your complaint"
+                        minlength="5"
+                        maxlength="200"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Complaint Category -->
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Complaint Category
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">
+                            Select Complaint Category
+                        </option>
+
+                        <option value="Academic">
+                            Academic Issues
+                        </option>
+
+                        <option value="Harassment">
+                            Harassment
+                        </option>
+
+                        <option value="Discrimination">
+                            Discrimination
+                        </option>
+
+                        <option value="Examination">
+                            Examination Issues
+                        </option>
+
+                        <option value="Fee">
+                            Fee and Financial Issues
+                        </option>
+
+                        <option value="Facilities">
+                            Campus Facilities
+                        </option>
+
+                        <option value="Administration">
+                            Administration Issues
+                        </option>
+
+                        <option value="Student Rights">
+                            Student Rights Violation
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Complaint Description -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Complaint Description
+                        <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Explain your complaint in detail..."
+                        minlength="20"
+                        maxlength="2000"
+                        required
+                    ></textarea>
+
+                    <div class="counter">
+                        <span id="charCount">0</span>/2000 characters
+                    </div>
+
+                </div>
+
+
+                <!-- Important Notice -->
+
+                <div class="notice">
+
+                    <strong>Important Notice:</strong>
+
+                    Please provide accurate information.
+                    Do not include passwords or unnecessary
+                    sensitive personal information.
+                    You can track your complaint after submission.
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="submitBtn"
+                    >
+                        Submit Complaint
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="reset-btn"
+                        id="resetBtn"
+                    >
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        Students Legal Rights Assistant AI Management System
+
+        <br>
+
+        Multan University of Science and Technology
+
+        <br>
+
+        Department of Computer Science
+
+    </footer>
+
+
+    <script>
+
+        // Check Login Information
+
+        const token = sessionStorage.getItem("token");
+
+        let user = null;
+
+        try {
+            user = JSON.parse(sessionStorage.getItem("user"));
+        } catch (error) {
+            user = null;
+        }
+
+        if (!token || !user || user.role !== "student") {
+
+            window.location.replace("login.html");
+
+        }
+
+
+        // Get HTML Elements
+
+        const complaintForm =
+            document.getElementById("complaintForm");
+
+        const description =
+            document.getElementById("description");
+
+        const charCount =
+            document.getElementById("charCount");
+
+        const message =
+            document.getElementById("message");
+
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+        const resetBtn =
+            document.getElementById("resetBtn");
+
+
+        // Character Counter
+
+        description.addEventListener("input", () => {
+
+            charCount.textContent =
+                description.value.length;
+
+        });
+
+
+        // Show Success or Error Message
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = "message " + type;
+
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        // Reset Form
+
+        complaintForm.addEventListener("reset", () => {
+
+            charCount.textContent = "0";
+
+            message.className = "message";
+
+        });
+
+
+        // Submit Complaint
+
+        complaintForm.addEventListener("submit", async (e) => {
+
+            e.preventDefault();
+
+            if (!token || !user || user.role !== "student") {
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            const title =
+                document.getElementById("title").value.trim();
+
+            const category =
+                document.getElementById("category").value;
+
+            const complaintDescription =
+                description.value.trim();
+
+
+            // Validate Form
+
+            if (
+                title.length < 5 ||
+                !category ||
+                complaintDescription.length < 20
+            ) {
+
+                showMessage(
+                    "Please enter a valid title, category and description.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            submitBtn.disabled = true;
+
+            resetBtn.disabled = true;
+
+            submitBtn.textContent = "Submitting...";
+
+            message.className = "message";
+
+
+            try {
+
+                const response = await fetch(
+                    "/api/complaints/submit",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            "Authorization": "Bearer " + token
+
+                        },
+
+                        body: JSON.stringify({
+
+                            title: title,
+
+                            category: category,
+
+                            description: complaintDescription, ...window.getComplaintIdentity("normalIdentity")
+
+                        })
+
+                    }
+                );
+
+
+                // Check Expired Login
+
+                if (response.status === 401) {
+
+                    sessionStorage.removeItem("token");
+
+                    sessionStorage.removeItem("user");
+
+                    alert("Your session has expired. Please login again.");
+
+                    window.location.replace("login.html");
+
+                    return;
+
+                }
+
+
+                const data = await response.json();
+
+
+                if (response.ok && data.success) {
+
+                    complaintForm.reset();
+
+                    showMessage(
+
+                        "Complaint submitted successfully! Your Complaint ID is #" +
+                        data.complaint_id,
+
+                        "success"
+
+                    );
+
+                } else {
+
+                    showMessage(
+
+                        data.message || "Complaint submission failed.",
+
+                        "error"
+
+                    );
+
+                }
+
+            } catch (error) {
+
+                showMessage(
+
+                    "Unable to connect to server. Please try again.",
+
+                    "error"
+
+                );
+
+            } finally {
+
+                submitBtn.disabled = false;
+
+                resetBtn.disabled = false;
+
+                submitBtn.textContent = "Submit Complaint";
+
+            }
+
+        });
+
+    </script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/notifications.js"></script><script src="/js/professional-ui.js"></script><script src="/js/complaint-identity.js"></script></body>
+</html>

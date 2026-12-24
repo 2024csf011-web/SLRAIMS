@@ -1,0 +1,42 @@
+﻿.ai-mode-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #eff6ff, #eef2ff);
+    color: #1e3a8a;
+}
+
+.ai-mode-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-mode-heading i {
+    font-size: 25px;
+    color: #2563eb;
+}
+
+.ai-mode-heading small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #475569;
+}
+
+#aiModeSelect {
+    padding: 10px 12px;
+    border: 1px solid #93c5fd;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1e3a8a;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+}

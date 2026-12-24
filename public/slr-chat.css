@@ -1,0 +1,12 @@
+#slrBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f3f7ff;padding:10px;border-radius:16px;margin:8px 0}
+#slrBar select,#slrBar button,.bubble .slrTool{border:1px solid #cddbf0;border-radius:12px;background:white;color:#20439b;font:600 14px system-ui;padding:9px 11px;cursor:pointer;width:auto;min-height:40px}
+#slrBar button:first-of-type{background:#2449aa;color:white}
+#slrBar span{color:#274991;animation:slrFade 1s infinite alternate}
+@keyframes slrFade{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#slrBar span{animation:none}}
+#chatBody .bubble{overflow-wrap:anywhere;min-width:0}
+.bubble .slrText{white-space:pre-wrap;line-height:1.7;text-align:start;font-family:system-ui,sans-serif}
+.bubble .slrText:dir(rtl){line-height:2;font-size:18px}
+.bubble .slrTool{margin:10px 6px 0 0;font-size:13px}
+.slrEdit{box-sizing:border-box;width:100%;height:210px;border:1px solid #8da9dc;border-radius:10px;padding:10px;font:16px/1.6 system-ui}
+@media(max-width:640px){#chatBody{padding:10px;height:48dvh;overflow-y:auto}#chatBody .bubble{max-width:96%;font-size:16px;padding:13px}#userInput{font-size:16px;min-width:0}#slrBar{padding:5px}#slrBar>*{flex:auto}}

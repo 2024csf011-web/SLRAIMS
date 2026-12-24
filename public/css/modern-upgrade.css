@@ -1,0 +1,121 @@
+﻿:root {
+    --modern-blue: #2563eb;
+    --modern-bg: #f1f5f9;
+    --modern-text: #0f172a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a, input, textarea, select {
+    transition: background-color .2s, color .2s,
+                box-shadow .2s, transform .2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:focus-visible, a:focus-visible,
+input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.team-card, .stat-card, .service-card,
+.feature-card, .dashboard-card {
+    border-radius: 18px !important;
+    box-shadow: 0 6px 24px rgba(15,23,42,.08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.team-card:hover, .stat-card:hover,
+.service-card:hover, .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(15,23,42,.13);
+}
+
+#modern-theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999;
+    padding: 12px 18px;
+    border: 1px solid #64748b;
+    border-radius: 30px;
+    background: #0f172a;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+html.modern-dark {
+    color-scheme: dark;
+}
+
+html.modern-dark body {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+html.modern-dark :is(
+    .card, .team-card, .stat-card,
+    .service-card, .feature-card,
+    .dashboard-card, .main-content,
+    .topbar, .section, .content,
+    .form-card, .profile-card
+) {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+html.modern-dark :is(h1,h2,h3,h4,p,label) {
+    color: #e2e8f0 !important;
+}
+
+html.modern-dark :is(input,textarea,select,table) {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+}
+
+html.modern-dark #modern-theme-toggle {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media(max-width:768px) {
+    .team-grid, .stats-grid,
+    .services-grid, .features-grid {
+        grid-template-columns: repeat(
+            auto-fit, minmax(min(100%,240px),1fr)
+        ) !important;
+    }
+
+    #modern-theme-toggle {
+        bottom: 12px;
+        left: 12px;
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}

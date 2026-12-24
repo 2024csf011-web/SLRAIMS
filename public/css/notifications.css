@@ -1,0 +1,125 @@
+﻿#notificationWidget {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 9998;
+}
+
+#notificationBell {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    background: white;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(15,23,42,.12);
+}
+
+#notificationCount {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc2626;
+    color: white;
+    padding: 4px 7px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#notificationPanel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: min(370px, calc(100vw - 40px));
+    background: white;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 15px 45px rgba(15,23,42,.18);
+    box-sizing: border-box;
+}
+
+#notificationPanel[hidden],
+#notificationCount[hidden] {
+    display: none !important;
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#markAllRead {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#notificationList {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.notification-unread {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+}
+
+.notification-item p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.notification-item small,
+#notificationStatus {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.notification-link {
+    display: block;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white !important;
+    text-align: center;
+    text-decoration: none;
+}
+
+html.modern-dark #notificationPanel,
+html.modern-dark #notificationBell {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+html.modern-dark .notification-item {
+    border-color: #475569;
+}
+
+html.modern-dark .notification-unread {
+    background: #172554;
+}
+
+html.modern-dark #markAllRead {
+    color: #93c5fd;
+}

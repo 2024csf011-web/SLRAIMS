@@ -1,0 +1,79 @@
+﻿.report-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.chart-row {
+    margin: 20px 0;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+progress {
+    width: 100%;
+    height: 14px;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    accent-color: #2563eb;
+}
+
+progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg,#2563eb,#06b6d4);
+    border-radius: 20px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #172554;
+    color: white;
+    text-align: left;
+}
+
+td,th {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#reportStatus {
+    color: #475569;
+    font-size: 13px;
+}
+
+@media(max-width:768px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-actions {
+        justify-content: stretch;
+    }
+}

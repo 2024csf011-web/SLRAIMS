@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity Center | Student Rights AI</title>
+<link rel="stylesheet" href="/css/activity-center.css">
+<script src="/js/activity-center.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Activity Center</h1>
+        <p>Track your complaints and notifications</p>
+    </div>
+    <a id="backLink" href="login.html">Back to Dashboard</a>
+</header>
+
+<main>
+
+    <section class="summary">
+        <div class="metric">
+            <h2 id="unread">0</h2>
+            <p>Unread Notifications</p>
+        </div>
+
+        <div class="metric">
+            <h2 id="complaintCount">0</h2>
+            <p>Recent Complaints</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="heading">
+            <h2>Notifications</h2>
+            <button id="markRead">Mark All as Read</button>
+        </div>
+        <div id="notifications"></div>
+    </section>
+
+    <section class="card">
+        <h2>Complaint Tracking</h2>
+
+        <input id="search"
+            placeholder="Search complaint ID, title or status"
+            aria-label="Search complaints">
+
+        <div id="complaints"></div>
+    </section>
+
+    <section class="card" id="historyCard" hidden>
+        <h2 id="historyTitle">Complaint Timeline</h2>
+        <p id="currentStatus"></p>
+        <div id="timeline"></div>
+
+        <button id="receipt" hidden>
+            Download PDF Receipt
+        </button>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Student Rights AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #10243e;
+        }
+
+        /* Navbar */
+
+        nav {
+            background: #0b1f3a;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e9b949;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #e9b949;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        /* Left Section */
+
+        .left-section {
+            width: 40%;
+            background: linear-gradient(
+                145deg, #0b1f3a, #1c4675
+            );
+            color: white;
+            padding: 55px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .symbol {
+            font-size: 65px;
+            margin-bottom: 25px;
+        }
+
+        .left-section h1 {
+            font-size: 36px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .left-section h1 span {
+            color: #e9b949;
+        }
+
+        .left-section p {
+            color: #d8e4f0;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            padding: 15px;
+            background: rgba(255,255,255,0.09);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* Registration Form */
+
+        .right-section {
+            width: 60%;
+            padding: 45px;
+        }
+
+        .right-section h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #1c4675;
+            box-shadow: 0 0 0 3px rgba(28,70,117,0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Button */
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0b1f3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #e9b949;
+            color: #0b1f3a;
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #1c4675;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Messages */
+
+        #message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Show Password */
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .show-password input {
+            width: auto;
+        }
+
+        .show-password label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #0b1f3a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+
+            .container {
+                flex-direction: column;
+                margin: 20px;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .left-section h1 {
+                font-size: 28px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+        }
+
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #1D4ED8;
+    --portal-photo: url('/images/professional/campus.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"></head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+            Student Rights <span>AI</span>
+        </div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Registration Section -->
+
+    <main class="container">
+
+        <section class="left-section">
+
+            <div class="symbol">&#9878;</div>
+
+            <h1>
+                Know Your Rights.
+                <span>Protect Your Future.</span>
+            </h1>
+
+            <p>
+                Join the Students Legal Rights Assistant
+                AI Management System and get access
+                to student rights information and support.
+            </p>
+
+            <div class="feature">
+                &#10003; AI-Based Student Assistance
+            </div>
+
+            <div class="feature">
+                &#10003; Student Rights Information
+            </div>
+
+            <div class="feature">
+                &#10003; Complaint Management
+            </div>
+
+            <div class="feature">
+                &#10003; Complaint Status Tracking
+            </div>
+
+        </section>
+
+
+        <!-- Registration Form -->
+
+        <section class="right-section">
+
+            <h2>Create Student Account</h2>
+
+            <p class="subtitle">
+                Enter your details to register your account.
+            </p>
+
+            <div id="message" role="status"
+                 aria-live="polite"></div>
+
+            <form id="registerForm">
+<div class="form-group">
+    <label for="universitySelect">University Name</label>
+
+    <select id="universitySelect" required>
+        <option value="">Select University</option>
+        <option>Multan University of Science and Technology</option>
+        <option>Bahauddin Zakariya University</option>
+        <option>Air University</option>
+        <option>University of Education</option>
+        <option>NFC Institute of Engineering and Technology</option>
+        <option value="other">Other University</option>
+    </select>
+</div>
+
+<div class="form-group" id="otherUniversityGroup" hidden>
+    <label for="otherUniversity">Enter University Name</label>
+    <input type="text" id="otherUniversity" maxlength="200" disabled>
+</div>
+
+<div class="form-row">
+    <div class="form-group">
+        <label for="cnic">CNIC Number</label>
+        <input type="text" id="cnic"
+            placeholder="XXXXX-XXXXXXX-X"
+            inputmode="numeric"
+            maxlength="15"
+            pattern="[0-9]{13}|[0-9]{5}-[0-9]{7}-[0-9]"
+            required>
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone"
+            placeholder="03XXXXXXXXX"
+            maxlength="20"
+            autocomplete="tel"
+            required>
+    </div>
+</div>
+
+<div class="show-password">
+    <input type="checkbox" id="whatsappConsent">
+    <label for="whatsappConsent">
+        Receive complaint updates on WhatsApp.
+    </label>
+</div>
+
+                <div class="form-group">
+
+                    <label for="full_name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="roll_no">
+                            Roll Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="roll_no"
+                            placeholder="2024-CS-F001"
+                            maxlength="50"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department
+                        </label>
+
+                        <select id="department" required>
+
+                            <option value="">
+                                Select Department
+                            </option>
+
+                            <option>Computer Science</option>
+
+                            <option>Software Engineering</option>
+
+                            <option>Information Technology</option>
+
+                            <option>Artificial Intelligence</option>
+
+                            <option>Business Administration</option>
+
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirm_password">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            placeholder="Confirm password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="show-password">
+
+                    <input
+                        type="checkbox"
+                        id="showPassword"
+                    >
+
+                    <label for="showPassword">
+                        Show Password
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="register-btn"
+                    id="registerBtn"
+                >
+                    Create Account
+                </button>
+
+
+                <p class="login-link">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login Here
+                    </a>
+
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            Students Legal Rights Assistant AI Management System
+        </p>
+
+        <p>
+            Multan University of Science and Technology
+        </p>
+
+        <p>
+            Department of Computer Science
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const form = document.getElementById("registerForm");
+
+        const message = document.getElementById("message");
+
+        const registerBtn = document.getElementById("registerBtn");
+
+
+        // Show and Hide Password
+
+        document.getElementById("showPassword")
+        .addEventListener("change", function () {
+
+            const type = this.checked ? "text" : "password";
+
+            document.getElementById("password").type = type;
+
+            document.getElementById("confirm_password").type = type;
+
+        });
+
+
+        // Display Message
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = type;
+
+            message.style.display = "block";
+
+        }
+
+
+        // Registration Form Submit
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const full_name =
+                document.getElementById("full_name").value.trim();
+
+            const roll_no =
+                document.getElementById("roll_no").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const department =
+                document.getElementById("department").value;
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirm_password =
+                document.getElementById("confirm_password").value;
+
+
+            // Password Validation
+
+            if (password !== confirm_password) {
+
+                showMessage(
+                    "Passwords do not match!",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            if (
+                password.length < 8 ||
+                new TextEncoder().encode(password).length > 72
+            ) {
+
+                showMessage(
+                    "Password must be at least 8 characters and at most 72 bytes.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            registerBtn.disabled = true;
+
+            registerBtn.textContent = "Creating Account...";
+
+
+            try {
+
+                const response = await fetch("/api/auth/register", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        full_name,
+                        roll_no,
+                        email,
+                        password,
+                        department,
+        university_name: document.getElementById("universitySelect").value === "other"
+            ? document.getElementById("otherUniversity").value.trim()
+            : document.getElementById("universitySelect").value,
+        cnic: document.getElementById("cnic").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        whatsapp_consent: document.getElementById("whatsappConsent").checked
+        
+
+                    })
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (response.ok && data.success) {
+
+                    showMessage(
+                        "Account created successfully!",
+                        "success"
+                    );
+
+                    form.reset();
+
+                    document.getElementById("password").type =
+                        "password";
+
+                    document.getElementById("confirm_password").type =
+                        "password";
+
+                } else {
+
+                    showMessage(
+                        data.message || "Registration failed.",
+                        "error"
+                    );
+
+                }
+
+            } catch (error) {
+
+                showMessage(
+                    "Unable to connect to server. Please try again.",
+                    "error"
+                );
+
+            } finally {
+
+                registerBtn.disabled = false;
+
+                registerBtn.textContent = "Create Account";
+
+            }
+
+        });
+
+    </script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/professional-ui.js"></script><script>
+(function () {
+    const select = document.getElementById("universitySelect");
+    const other = document.getElementById("otherUniversity");
+    const group = document.getElementById("otherUniversityGroup");
+
+    function updateUniversity() {
+        const custom = select.value === "other";
+        group.hidden = !custom;
+        other.disabled = !custom;
+        other.required = custom;
+    }
+
+    select.addEventListener("change", updateUniversity);
+
+    document.getElementById("registerForm")
+        .addEventListener("reset", () => {
+            setTimeout(updateUniversity, 0);
+        });
+
+    updateUniversity();
+})();
+</script></body>
+</html>

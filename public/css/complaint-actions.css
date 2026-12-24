@@ -1,0 +1,170 @@
+﻿/* Modern Complaint Management Actions */
+
+td:has(button[onclick^="viewComplaint("]) {
+    min-width: 310px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+td:has(button[onclick^="viewComplaint("]) button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 90px;
+    min-height: 42px;
+    padding: 10px 8px !important;
+    margin: 3px !important;
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+    font-size: 12px;
+    font-weight: 600;
+    color: white !important;
+    vertical-align: middle;
+    box-shadow: 0 3px 8px rgba(15,23,42,.12);
+    transition: transform .2s, box-shadow .2s;
+}
+
+button[onclick^="viewComplaint("] {
+    background: #0e7490 !important;
+}
+
+button[onclick^="assignComplaint("] {
+    background: #2563eb !important;
+}
+
+button[onclick^="rejectComplaint("] {
+    background: #dc2626 !important;
+}
+
+td:has(button[onclick^="viewComplaint("]) button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(15,23,42,.18);
+}
+
+td:has(button[onclick^="viewComplaint("]) button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+table {
+    min-width: 1100px;
+}
+
+th {
+    padding: 17px 14px;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+td {
+    padding: 15px 14px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover td {
+    background: #eff6ff;
+}
+
+.badge {
+    white-space: nowrap;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+}
+
+.filters input,
+.filters select {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+.header {
+    flex-wrap: wrap;
+}
+
+.stat {
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15,23,42,.12);
+}
+
+.stat.blue {
+    background: linear-gradient(135deg,#1e40af,#2563eb);
+}
+
+.stat.orange {
+    background: linear-gradient(135deg,#92400e,#b45309);
+}
+
+.stat.purple {
+    background: linear-gradient(135deg,#5b21b6,#7c3aed);
+}
+
+.stat.green {
+    background: linear-gradient(135deg,#065f46,#059669);
+}
+
+.stat :is(h2,p,span,i) {
+    color: white !important;
+}
+
+html.modern-dark .panel,
+html.modern-dark .modal-content {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+html.modern-dark .detail {
+    background: #334155;
+}
+
+html.modern-dark .detail strong {
+    color: #93c5fd;
+}
+
+html.modern-dark tbody tr:nth-child(even) {
+    background: #253449;
+}
+
+html.modern-dark tbody tr:hover td {
+    background: #334155;
+}
+
+html.modern-dark td,
+html.modern-dark .table-wrap {
+    border-color: #334155;
+}
+
+@media(max-width:768px) {
+    .panel {
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    td:has(button[onclick^="viewComplaint("]) {
+        min-width: 310px;
+    }
+}

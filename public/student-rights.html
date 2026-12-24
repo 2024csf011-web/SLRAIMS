@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Rights | Student Rights AI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(160deg, #071426, #172554, #581c87);
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    padding: 20px 0 35px;
+}
+
+.logo span {
+    font-size: 50px;
+}
+
+.logo h2 {
+    margin-top: 10px;
+}
+
+.logo p {
+    color: #cbd5e1;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.sidebar a:hover {
+    background: #ffffff20;
+}
+
+.sidebar a.active {
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+    color: #172554;
+    font-weight: bold;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #172554, #4338ca, #9333ea);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px #4338ca30;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero span {
+    color: #facc15;
+}
+
+.hero p {
+    line-height: 1.8;
+    color: #e0e7ff;
+}
+
+.search-box {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #7c3aed;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 25px;
+    border-top: 5px solid var(--color);
+    box-shadow: 0 5px 20px #00000009;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000015;
+}
+
+.card[hidden] {
+    display: none;
+}
+
+.icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    border-radius: 15px;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    color: var(--color);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.card ul {
+    padding-left: 20px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #334155;
+}
+
+.support {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(120deg, #064e3b, #059669);
+    color: white;
+    border-radius: 18px;
+}
+
+.support p {
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #facc15;
+    color: #172554;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #fde047;
+}
+
+.notice {
+    background: #fef3c7;
+    color: #854d0e;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 25px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width: 1100px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #15803D;
+    --portal-photo: url('/images/professional/campus.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><link rel="stylesheet" href="/css/notifications.css"></head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+        <h2>Student Rights AI</h2>
+        <p>Student Information Portal</p>
+    </div>
+
+    <a href="student.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+
+    <a href="complaint.html"><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Submit Complaint</a>
+
+    <a href="my-complaints.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Complaints</a>
+
+    <a href="ai-assistant.html"><i class="fa-solid fa-headset" aria-hidden="true"></i> AI Assistant</a>
+
+    <a href="student-rights.html" class="active">
+        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Student Rights
+    </a>
+
+    <a href="university-policies.html">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i> University Policies
+    </a>
+
+    <a href="#" id="logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a>
+
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Student Rights Information</h1>
+        <p>Knowledge, Awareness and Student Protection</p>
+    </header>
+
+    <section class="hero">
+
+        <h1>Know Your Rights. <span>Protect Your Future.</span></h1>
+
+        <p>
+            Explore important student rights, academic guidance,
+            responsibilities and available support services.
+        </p>
+
+    </section>
+
+    <input type="search"
+        id="search"
+        class="search-box"
+        placeholder="Search rights, examinations, fees, privacy...">
+
+    <section class="grid">
+
+        <article class="card"
+            style="--color:#2563eb;--light:#dbeafe">
+
+            <div class="icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+
+            <h2>Academic Rights</h2>
+
+            <p>Students should receive fair academic treatment.</p>
+
+            <ul>
+                <li>Access to course information</li>
+                <li>Fair assessment procedures</li>
+                <li>Academic guidance</li>
+                <li>Access to applicable academic rules</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#7c3aed;--light:#ede9fe">
+
+            <div class="icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></div>
+
+            <h2>Examination Rights</h2>
+
+            <p>Understand examination and assessment procedures.</p>
+
+            <ul>
+                <li>Access to examination schedules</li>
+                <li>Information about grading criteria</li>
+                <li>Applicable result review procedures</li>
+                <li>Fair examination treatment</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#059669;--light:#d1fae5">
+
+            <div class="icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+
+            <h2>Safety and Protection</h2>
+
+            <p>Students should have a safe learning environment.</p>
+
+            <ul>
+                <li>Protection from harassment</li>
+                <li>Respectful treatment</li>
+                <li>Access to reporting channels</li>
+                <li>Support during safety concerns</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#ea580c;--light:#ffedd5">
+
+            <div class="icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
+
+            <h2>Financial Information</h2>
+
+            <p>Understand university fees and financial assistance.</p>
+
+            <ul>
+                <li>Access to official fee information</li>
+                <li>Scholarship eligibility guidance</li>
+                <li>Payment receipt information</li>
+                <li>Financial complaint procedures</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#0891b2;--light:#cffafe">
+
+            <div class="icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+
+            <h2>Privacy and Confidentiality</h2>
+
+            <p>Personal information should be handled responsibly.</p>
+
+            <ul>
+                <li>Responsible use of student records</li>
+                <li>Protection of personal information</li>
+                <li>Appropriate access controls</li>
+                <li>Confidential complaint handling where possible</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#db2777;--light:#fce7f3">
+
+            <div class="icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+
+            <h2>Complaint and Grievance</h2>
+
+            <p>Students should have access to complaint procedures.</p>
+
+            <ul>
+                <li>Submit genuine complaints</li>
+                <li>Track complaint status</li>
+                <li>Receive resolution information</li>
+                <li>Ask about applicable appeal procedures</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#4f46e5;--light:#e0e7ff">
+
+            <div class="icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+
+            <h2>Learning Facilities</h2>
+
+            <p>Access learning resources under university rules.</p>
+
+            <ul>
+                <li>Library services</li>
+                <li>Computer laboratories</li>
+                <li>Classroom facilities</li>
+                <li>Academic support resources</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#b45309;--light:#fef3c7">
+
+            <div class="icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
+
+            <h2>Equality and Respect</h2>
+
+            <p>Promote dignity and fairness within the university.</p>
+
+            <ul>
+                <li>Respectful communication</li>
+                <li>Fair treatment</li>
+                <li>Equal opportunity</li>
+                <li>Reporting discriminatory behavior</li>
+            </ul>
+
+        </article>
+
+        <article class="card"
+            style="--color:#0f766e;--light:#ccfbf1">
+
+            <div class="icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+
+            <h2>Student Responsibilities</h2>
+
+            <p>Rights should be exercised responsibly.</p>
+
+            <ul>
+                <li>Follow official university regulations</li>
+                <li>Maintain academic integrity</li>
+                <li>Respect teachers and students</li>
+                <li>Provide accurate complaint information</li>
+            </ul>
+
+        </article>
+
+    </section>
+
+    <p id="noResults" hidden style="padding:25px;text-align:center">
+        No matching information found.
+    </p>
+
+    <section class="support">
+
+        <h2>Need Help With a Student Rights Issue?</h2>
+
+        <p>
+            Submit a complaint through your student portal
+            or use the Legal Rights Assistant for general guidance.
+        </p>
+
+        <a class="btn" href="complaint.html">
+            Submit Complaint
+        </a>
+
+        <a class="btn" href="ai-assistant.html">
+            Ask Legal Assistant
+        </a>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Important Notice:</strong>
+
+        This page provides general educational guidance.
+        It is not an official university policy document or
+        professional legal advice. Specific rights and procedures
+        must be verified with applicable laws and official
+        university regulations.
+
+    </div>
+
+    <footer>
+
+        Students Legal Rights Assistant AI Management System
+        <br>
+        Department of Computer Science
+        <br>
+        Multan University of Science and Technology
+
+    </footer>
+
+</main>
+
+<script>
+
+const token = sessionStorage.getItem("token");
+
+let user = null;
+
+try {
+
+    user = JSON.parse(
+        sessionStorage.getItem("user") || "null"
+    );
+
+} catch (error) {
+
+    user = null;
+
+}
+
+if (!token || !user || user.role !== "student") {
+
+    window.location.replace("login.html");
+
+}
+
+const search = document.getElementById("search");
+
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", () => {
+
+    const query = search.value.toLowerCase().trim();
+
+    let count = 0;
+
+    cards.forEach(card => {
+
+        const match = card.textContent
+            .toLowerCase()
+            .includes(query);
+
+        card.hidden = !match;
+
+        if (match) count++;
+
+    });
+
+    document.getElementById("noResults").hidden =
+        count !== 0;
+
+});
+
+document.getElementById("logout")
+    .addEventListener("click", event => {
+
+        event.preventDefault();
+
+        sessionStorage.removeItem("token");
+
+        sessionStorage.removeItem("user");
+
+        window.location.replace("login.html");
+
+    });
+
+</script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/notifications.js"></script><script src="/js/professional-ui.js"></script></body>
+</html>

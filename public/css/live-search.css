@@ -1,0 +1,72 @@
+#liveSearchResults {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0 12px;
+}
+
+#liveSearchResults:empty {
+    display: none;
+}
+
+.ls-record {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172033;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.ls-record:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.ls-record i {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.ls-record strong {
+    display: block;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ls-record small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.ls-message {
+    padding: 14px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+html.modern-dark .ls-record {
+    background: #152033;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+html.modern-dark .ls-record:hover {
+    background: #1e293b;
+}
+
+html.modern-dark .ls-record small,
+html.modern-dark .ls-message {
+    color: #94a3b8;
+}

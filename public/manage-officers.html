@@ -1,0 +1,1259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Officers | Student Rights AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2f6;
+            color: #0d2038;
+        }
+
+        /* Navigation */
+
+        header {
+            background: #0d2038;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        header h2 span {
+            color: #eab744;
+        }
+
+        .back-btn {
+            background: #eab744;
+            color: #0d2038;
+            padding: 14px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1450px;
+            margin: 35px auto;
+        }
+
+        /* Welcome Banner */
+
+        .hero {
+            background: linear-gradient(
+                120deg, #0d2038, #1b426c
+            );
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #eab744;
+        }
+
+        .hero p {
+            color: #dce6f2;
+            line-height: 1.8;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border-left: 5px solid #1b426c;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .stat-card:nth-child(2) {
+            border-left-color: #eab744;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+        }
+
+        /* Form */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .card h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1b426c;
+            box-shadow: 0 0 0 3px #1b426c15;
+        }
+
+        .hint {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .show-password input {
+            width: auto;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #0d2038;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #1b426c;
+        }
+
+        .secondary-btn {
+            background: #e2e8f0;
+            color: #0d2038;
+        }
+
+        .secondary-btn:hover {
+            background: #cbd5e1;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Messages */
+
+        .message {
+            display: none;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Officers Table */
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .result-count {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0d2038;
+            color: white;
+            text-align: left;
+            padding: 18px 14px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 18px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .role-badge {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            .form-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .hero,
+            .card {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            header h2 {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #4338CA;
+    --portal-photo: url('/images/professional/officer.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"></head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <h2>
+            <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span> Student Rights AI
+        </h2>
+
+        <a href="admin.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Banner -->
+
+        <section class="hero">
+
+            <h1>
+                Manage <span>Grievance Officers</span>
+            </h1>
+
+            <p>
+                Create grievance officer accounts,
+                view registered officers and manage
+                student support responsibilities
+                through the administration portal.
+            </p>
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+
+                <h2 id="totalOfficers">—</h2>
+
+                <p>Total Registered Officers</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+
+                <h2 id="matchingOfficers">—</h2>
+
+                <p>Matching Officers</p>
+
+            </div>
+
+        </section>
+
+        <!-- Create Officer Form -->
+
+        <section class="card">
+
+            <h2><i class="fa-solid fa-plus" aria-hidden="true"></i> Create New Officer</h2>
+
+            <p class="subtitle">
+                Enter the following details to create
+                a grievance officer account.
+            </p>
+
+            <div id="formMessage"
+                 class="message"
+                 role="status">
+            </div>
+
+            <form id="officerForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter officer full name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="officerId">
+                            Officer ID
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="officerId"
+                            placeholder="Example: OFF-001"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter officer email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            placeholder="Enter department name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+    <label for="officerUniversity">
+        University Name *
+    </label>
+    <input type="text"
+        id="officerUniversity"
+        placeholder="Enter university name"
+        maxlength="200"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="officerCNIC">
+        CNIC Number *
+    </label>
+    <input type="text"
+        id="officerCNIC"
+        placeholder="XXXXX-XXXXXXX-X"
+        inputmode="numeric"
+        maxlength="15"
+        pattern="[0-9]{13}|[0-9]{5}-[0-9]{7}-[0-9]"
+        required>
+</div>
+
+<div class="form-group">
+    <label for="officerPhone">
+        Phone Number *
+    </label>
+    <input type="tel"
+        id="officerPhone"
+        placeholder="03XXXXXXXXX"
+        maxlength="20"
+        required>
+</div>
+<div class="form-group">
+
+                        <label for="password">
+                            Password
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter secure password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <p class="hint">
+                            Minimum 8 characters.
+                        </p>
+
+                        <div class="show-password">
+
+                            <input
+                                type="checkbox"
+                                id="showPassword"
+                            >
+
+                            <label for="showPassword">
+                                Show Password
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Enter password again"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="createBtn"
+                    >
+                        + Create Officer
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="secondary-btn"
+                    >
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Registered Officers -->
+
+        <section class="card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h2>Registered Grievance Officers</h2>
+
+                    <p class="subtitle">
+                        View and search registered officer accounts.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="loadOfficers()"
+                >
+                    <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Refresh Officers
+                </button>
+
+            </div>
+
+            <div id="listMessage"
+                 class="message"
+                 role="status">
+            </div>
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by name, officer ID, email or department..."
+                >
+
+            </div>
+
+            <p class="result-count" id="resultCount">
+                Loading officers...
+            </p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Officer ID</th>
+                            <th>Email Address</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Registered Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="officerTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            <p>
+                Students Legal Rights Assistant
+                AI Management System
+            </p>
+
+            <p>
+                Department of Computer Science
+            </p>
+
+            <p>
+                Multan University of Science and Technology
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script>
+
+        const token = sessionStorage.getItem("token");
+
+        let user = null;
+
+        try {
+
+            user = JSON.parse(
+                sessionStorage.getItem("user")
+            );
+
+        } catch (error) {
+
+            user = null;
+
+        }
+
+        const isAdmin =
+            token && user && user.role === "admin";
+
+        if (!isAdmin) {
+
+            window.location.replace("login.html");
+
+        }
+
+        let allOfficers = [];
+
+        const officerForm =
+            document.getElementById("officerForm");
+
+        const createBtn =
+            document.getElementById("createBtn");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const confirmPasswordInput =
+            document.getElementById("confirmPassword");
+
+        const showPassword =
+            document.getElementById("showPassword");
+
+
+        // Show and Hide Password
+
+        showPassword.addEventListener("change", () => {
+
+            const type = showPassword.checked
+                ? "text"
+                : "password";
+
+            passwordInput.type = type;
+
+            confirmPasswordInput.type = type;
+
+        });
+
+
+        // Display Messages
+
+        function showMessage(id, text, type) {
+
+            const element =
+                document.getElementById(id);
+
+            element.textContent = text;
+
+            element.className = "message " + type;
+
+        }
+
+
+        function hideMessage(id) {
+
+            document.getElementById(id).className =
+                "message";
+
+        }
+
+
+        // Handle Invalid Session
+
+        function handleSession(response) {
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+
+                sessionStorage.removeItem("token");
+
+                sessionStorage.removeItem("user");
+
+                window.location.replace("login.html");
+
+                return false;
+
+            }
+
+            return true;
+
+        }
+
+
+        // Load Registered Officers
+
+        async function loadOfficers() {
+
+            if (!isAdmin) return;
+
+            hideMessage("listMessage");
+
+            try {
+
+                const response = await fetch(
+                    "/api/admin/officers",
+                    {
+                        headers: {
+
+                            "Authorization":
+                                "Bearer " + token
+
+                        }
+                    }
+                );
+
+                if (!handleSession(response)) return;
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load officers."
+                    );
+
+                }
+
+                if (!Array.isArray(data.officers)) {
+
+                    throw new Error(
+                        "Invalid officer list response."
+                    );
+
+                }
+
+                allOfficers = data.officers;
+
+                document.getElementById("totalOfficers")
+                    .textContent = allOfficers.length;
+
+                filterOfficers();
+
+            } catch (error) {
+
+                showMessage(
+                    "listMessage",
+                    error.message ||
+                    "Unable to connect to server.",
+                    "error"
+                );
+
+                document.getElementById("resultCount")
+                    .textContent = "Unable to refresh officers.";
+
+            }
+
+        }
+
+
+        // Format Date
+
+        function formatDate(value) {
+
+            if (!value) return "—";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+
+                return "—";
+
+            }
+
+            return date.toLocaleDateString("en-GB");
+
+        }
+
+
+        // Display Officers Table
+
+        function renderOfficers(officers) {
+
+            const table =
+                document.getElementById("officerTable");
+
+            table.replaceChildren();
+
+            document.getElementById("matchingOfficers")
+                .textContent = officers.length;
+
+            document.getElementById("resultCount")
+                .textContent =
+                    "Showing " +
+                    officers.length +
+                    " of " +
+                    allOfficers.length +
+                    " officers";
+
+            if (officers.length === 0) {
+
+                const row = document.createElement("tr");
+
+                const cell = document.createElement("td");
+
+                cell.colSpan = 7;
+
+                cell.className = "empty-state";
+
+                const icon = document.createElement("span");
+
+                icon.textContent = "📂";
+
+                const heading = document.createElement("h3");
+
+                heading.textContent = "No Officers Found";
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    "Create a new officer or try another search.";
+
+                cell.append(icon, heading, description);
+
+                row.appendChild(cell);
+
+                table.appendChild(row);
+
+                return;
+
+            }
+
+            officers.forEach(officer => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+
+                    "#" + officer.id,
+
+                    officer.full_name || "—",
+
+                    officer.roll_no || "—",
+
+                    officer.email || "—",
+
+                    officer.department || "—"
+
+                ];
+
+                values.forEach((value, index) => {
+
+                    const cell =
+                        document.createElement("td");
+
+                    cell.textContent = value;
+
+                    if (index === 1) {
+
+                        cell.style.fontWeight = "bold";
+
+                    }
+
+                    row.appendChild(cell);
+
+                });
+
+                const roleCell =
+                    document.createElement("td");
+
+                const badge =
+                    document.createElement("span");
+
+                badge.className = "role-badge";
+
+                badge.textContent = "Grievance Officer";
+
+                roleCell.appendChild(badge);
+
+                row.appendChild(roleCell);
+
+                const dateCell =
+                    document.createElement("td");
+
+                dateCell.textContent =
+                    formatDate(officer.created_at);
+
+                row.appendChild(dateCell);
+
+                table.appendChild(row);
+
+            });
+
+        }
+
+
+        // Search Officers
+
+        function filterOfficers() {
+
+            const query =
+                searchInput.value.trim().toLowerCase();
+
+            const filtered = allOfficers.filter(officer => {
+
+                return [
+
+                    officer.full_name,
+
+                    officer.roll_no,
+
+                    officer.email,
+
+                    officer.department
+
+                ].some(value =>
+
+                    String(value || "")
+                        .toLowerCase()
+                        .includes(query)
+
+                );
+
+            });
+
+            renderOfficers(filtered);
+
+        }
+
+        searchInput.addEventListener(
+            "input",
+            filterOfficers
+        );
+
+
+        // Reset Form
+
+        officerForm.addEventListener("reset", () => {
+
+            passwordInput.type = "password";
+
+            confirmPasswordInput.type = "password";
+
+        });
+
+
+        // Create New Officer
+
+        officerForm.addEventListener(
+            "submit",
+            async (event) => {
+
+                event.preventDefault();
+
+                if (!isAdmin) return;
+
+                hideMessage("formMessage");
+
+                const password = passwordInput.value;
+
+                const confirmPassword =
+                    confirmPasswordInput.value;
+
+                if (password !== confirmPassword) {
+
+                    showMessage(
+                        "formMessage",
+                        "Passwords do not match.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                if (
+                    password.length < 8 ||
+                    new TextEncoder().encode(password).length > 72
+                ) {
+
+                    showMessage(
+                        "formMessage",
+                        "Password must be at least 8 characters and at most 72 bytes.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                const officerData = {
+
+                    full_name:
+                        document.getElementById("fullName")
+                            .value.trim(),
+
+                    roll_no:
+                        document.getElementById("officerId")
+                            .value.trim(),
+
+                    email:
+                        document.getElementById("email")
+                            .value.trim(),
+
+                    department:
+                        document.getElementById("department")
+                            .value.trim(),
+
+                    password: password,
+
+university_name:
+    document.getElementById("officerUniversity").value.trim(),
+
+cnic:
+    document.getElementById("officerCNIC").value.trim(),
+
+phone:
+    document.getElementById("officerPhone").value.trim()
+
+                };
+
+                createBtn.disabled = true;
+
+                createBtn.textContent =
+                    "Creating Officer...";
+
+                try {
+
+                    const response = await fetch(
+                        "/api/admin/officers",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "Authorization":
+                                    "Bearer " + token
+
+                            },
+
+                            body: JSON.stringify(
+                                officerData
+                            )
+
+                        }
+                    );
+
+                    if (!handleSession(response)) return;
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+
+                        officerForm.reset();
+
+                        searchInput.value = "";
+
+                        showMessage(
+
+                            "formMessage",
+
+                            data.message ||
+                            "Officer created successfully!",
+
+                            "success"
+
+                        );
+
+                        await loadOfficers();
+
+                    } else {
+
+                        showMessage(
+
+                            "formMessage",
+
+                            data.message ||
+                            "Unable to create officer.",
+
+                            "error"
+
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    showMessage(
+
+                        "formMessage",
+
+                        "Unable to connect to server.",
+
+                        "error"
+
+                    );
+
+                } finally {
+
+                    createBtn.disabled = false;
+
+                    createBtn.textContent =
+                        "+ Create Officer";
+
+                }
+
+            }
+        );
+
+
+        // Initialize Page
+
+        if (isAdmin) {
+
+            loadOfficers();
+
+        }
+
+    </script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/professional-ui.js"></script></body>
+</html>

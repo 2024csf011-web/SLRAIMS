@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.log
+*.pem
+*.key
+*.bak
+*.zip
+*backup*
+ChatBackup-*/
+uploads/
+coverage/
+.DS_Store

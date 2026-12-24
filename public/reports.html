@@ -1,0 +1,1553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports & Analytics | Student Rights AI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(160deg, #0f172a, #312e81, #581c87);
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    padding: 20px 0 35px;
+}
+
+.logo span {
+    font-size: 48px;
+}
+
+.logo h2 {
+    margin-top: 10px;
+    font-size: 22px;
+}
+
+.logo p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.sidebar a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 9px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.sidebar a:hover {
+    background: #ffffff20;
+}
+
+.sidebar a.active {
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+    color: #172554;
+    font-weight: bold;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+.refresh {
+    background: #172554;
+}
+
+.export {
+    background: #059669;
+}
+
+.print {
+    background: #7c3aed;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #172554, #4338ca, #9333ea);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px #4338ca25;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero span {
+    color: #facc15;
+}
+
+.hero p {
+    color: #e0e7ff;
+    line-height: 1.7;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    padding: 25px;
+    border-radius: 17px;
+    color: white;
+    box-shadow: 0 6px 20px #00000010;
+    transition: .3s;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+}
+
+.stat .icon {
+    font-size: 30px;
+}
+
+.stat h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.blue {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+}
+
+.purple {
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+}
+
+.green {
+    background: linear-gradient(135deg, #047857, #10b981);
+}
+
+.orange {
+    background: linear-gradient(135deg, #ea580c, #f59e0b);
+}
+
+.cyan {
+    background: linear-gradient(135deg, #0e7490, #06b6d4);
+}
+
+.pink {
+    background: linear-gradient(135deg, #be185d, #ec4899);
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.panel h2 {
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+.panel-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: -12px;
+    margin-bottom: 22px;
+}
+
+/* CHARTS */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.chart-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000008;
+    min-width: 0;
+}
+
+.chart-panel h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.bar-row {
+    margin-bottom: 23px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bar-track {
+    width: 100%;
+    height: 13px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width .5s ease;
+    min-width: 0;
+}
+
+.bar-fill.blue-fill {
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+.bar-fill.orange-fill {
+    background: linear-gradient(90deg, #ea580c, #fbbf24);
+}
+
+.bar-fill.green-fill {
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.bar-fill.purple-fill {
+    background: linear-gradient(90deg, #7c3aed, #c084fc);
+}
+
+.bar-fill.cyan-fill {
+    background: linear-gradient(90deg, #0891b2, #67e8f9);
+}
+
+.bar-fill.pink-fill {
+    background: linear-gradient(90deg, #db2777, #f9a8d4);
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #172554;
+    color: white;
+    text-align: left;
+    padding: 15px;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.assigned {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.badge.in_progress {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.badge.resolved {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.badge.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* MESSAGE */
+
+.notice {
+    display: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.notice.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.notice.info {
+    display: block;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 23px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+
+@media print {
+    .sidebar,
+    .header-actions,
+    .notice {
+        display: none !important;
+    }
+
+    .main {
+        margin: 0;
+        padding: 10px;
+    }
+
+    body {
+        background: white;
+    }
+
+    .stat,
+    .hero {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .panel,
+    .chart-panel {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/css/professional-ui.css">
+<style id="professional-theme">
+:root {
+    --portal-accent: #334155;
+    --portal-photo: url('/images/professional/reports.jpg');
+}
+</style>
+<link rel="stylesheet" href="/css/modern-upgrade.css"><link rel="stylesheet" href="/css/professional-reports.css"></head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+        <h2>Student Rights AI</h2>
+        <p>Administration Portal</p>
+    </div>
+
+    <a href="/admin.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+
+    <a href="/manage-students.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Manage Students</a>
+
+    <a href="/manage-officers.html"><i class="fa-solid fa-users" aria-hidden="true"></i> Manage Officers</a>
+
+    <a href="/manage-feedback.html">⭐ Manage Feedback</a>
+
+    <a href="/reports.html" class="active">
+        <i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reports & Analytics
+    </a>
+
+    <a href="/admin.html">↩ Back to Dashboard</a>
+
+    <a href="#" id="logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</a>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="header">
+
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>University Complaint and Performance Overview</p>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="btn refresh" id="refreshBtn">
+                ↻ Refresh
+            </button>
+
+            <button class="btn export" id="exportBtn">
+                ↓ Export CSV
+            </button>
+
+            <button class="btn print" onclick="window.print()">
+                <i class="fa-solid fa-print" aria-hidden="true"></i> Print Report
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <section class="hero">
+
+        <h1>
+            System <span>Reports & Analytics</span>
+        </h1>
+
+        <p>
+            Monitor student registrations, grievance officers,
+            complaints, resolutions and student satisfaction
+            through database-driven reports.
+        </p>
+
+        <p id="lastUpdated" style="margin-top:15px">
+            Loading report data...
+        </p>
+
+    </section>
+
+
+    <div id="notice" class="notice"></div>
+
+
+    <!-- SYSTEM STATISTICS -->
+
+    <h2 style="margin-bottom:20px"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> System Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat blue">
+            <div class="icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+            <h2 id="totalStudents">—</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat purple">
+            <div class="icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+            <h2 id="totalOfficers">—</h2>
+            <p>Grievance Officers</p>
+        </div>
+
+        <div class="stat cyan">
+            <div class="icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <h2 id="totalComplaints">—</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="stat orange">
+            <div class="icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+            <h2 id="pendingComplaints">—</h2>
+            <p>Pending Complaints</p>
+        </div>
+
+        <div class="stat pink">
+            <div class="icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
+            <h2 id="progressComplaints">—</h2>
+            <p>In Progress / Assigned</p>
+        </div>
+
+        <div class="stat green">
+            <div class="icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+            <h2 id="resolvedComplaints">—</h2>
+            <p>Resolved Complaints</p>
+        </div>
+
+    </section>
+
+
+    <!-- CHARTS -->
+
+    <section class="chart-grid">
+
+        <div class="chart-panel">
+
+            <h2><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Complaint Status Analysis</h2>
+
+            <div id="statusChart"></div>
+
+        </div>
+
+
+        <div class="chart-panel">
+
+            <h2>⭐ Student Feedback Analysis</h2>
+
+            <div id="ratingChart"></div>
+
+            <p style="margin-top:20px;color:#64748b">
+                Average Rating:
+                <strong id="averageRating">—</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY ANALYSIS -->
+
+    <section class="panel">
+
+        <h2><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Complaint Category Analysis</h2>
+
+        <p class="panel-subtitle">
+            Distribution of recorded complaints by category.
+        </p>
+
+        <div id="categoryChart"></div>
+
+    </section>
+
+
+    <!-- RECENT COMPLAINTS -->
+
+    <section class="panel">
+
+        <h2><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Recent Complaints Report</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="complaintTable">
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Loading complaints...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFICER PERFORMANCE -->
+
+    <section class="panel">
+
+        <h2><i class="fa-solid fa-users" aria-hidden="true"></i> Grievance Officer Overview</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Officer Name</th>
+                        <th>Assigned Complaints</th>
+                        <th>In Progress</th>
+                        <th>Resolved</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="officerTable">
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            Loading officer data...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        Students Legal Rights Assistant AI Management System
+
+        <br>
+
+        Department of Computer Science
+
+        <br>
+
+        Multan University of Science and Technology
+
+    </footer>
+
+</main>
+
+
+<script>
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+const token = sessionStorage.getItem("token");
+
+let user = null;
+
+try {
+
+    user = JSON.parse(
+        sessionStorage.getItem("user") || "null"
+    );
+
+} catch (error) {
+
+    user = null;
+
+}
+
+function logout() {
+
+    sessionStorage.removeItem("token");
+
+    sessionStorage.removeItem("user");
+
+    window.location.replace("/login.html");
+
+}
+
+if (!token || !user || user.role !== "admin") {
+
+    logout();
+
+}
+
+
+// ==========================================
+// GLOBAL DATA
+// ==========================================
+
+let complaintData = [];
+
+let feedbackData = [];
+
+let studentCount = 0;
+
+let officerCount = 0;
+
+const colors = [
+    "blue-fill",
+    "purple-fill",
+    "green-fill",
+    "orange-fill",
+    "cyan-fill",
+    "pink-fill"
+];
+
+
+// ==========================================
+// API REQUEST
+// ==========================================
+
+async function apiRequest(url) {
+
+    const response = await fetch(url, {
+
+        headers: {
+
+            "Authorization": "Bearer " + token
+
+        }
+
+    });
+
+    if (response.status === 401 || response.status === 403) {
+
+        logout();
+
+        throw new Error("Session expired or access denied.");
+
+    }
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+
+        throw new Error(data.message || "API request failed.");
+
+    }
+
+    return data;
+
+}
+
+
+// ==========================================
+// SAFE TEXT
+// ==========================================
+
+function safeText(value) {
+
+    return String(value ?? "—");
+
+}
+
+
+// ==========================================
+// UPDATE STATISTICS
+// ==========================================
+
+function updateStatistics(stats = {}) {
+
+    const total = complaintData.length;
+
+    const pending = complaintData.filter(
+        item => String(item.status).toLowerCase() === "pending"
+    ).length;
+
+    const inProgress = complaintData.filter(
+        item => ["assigned", "in_progress", "in progress"]
+            .includes(String(item.status).toLowerCase())
+    ).length;
+
+    const resolved = complaintData.filter(
+        item => String(item.status).toLowerCase() === "resolved"
+    ).length;
+
+    document.getElementById("totalStudents").textContent =
+        stats.total_students ?? studentCount;
+
+    document.getElementById("totalOfficers").textContent =
+        stats.total_officers ?? officerCount;
+
+    document.getElementById("totalComplaints").textContent =
+        stats.total_complaints ?? total;
+
+    document.getElementById("pendingComplaints").textContent =
+        stats.pending ?? stats.pending_complaints ?? pending;
+
+    document.getElementById("progressComplaints").textContent =
+        stats.in_progress ?? stats.assigned ?? inProgress;
+
+    document.getElementById("resolvedComplaints").textContent =
+        stats.resolved ?? resolved;
+
+}
+
+
+// ==========================================
+// DRAW BAR CHART
+// ==========================================
+
+function drawChart(containerId, items) {
+
+    const container = document.getElementById(containerId);
+
+    container.replaceChildren();
+
+    const max = Math.max(
+        1,
+        ...items.map(item => Number(item.value) || 0)
+    );
+
+    if (!items.length) {
+
+        container.textContent = "No report data available.";
+
+        return;
+
+    }
+
+    items.forEach((item, index) => {
+
+        const value = Number(item.value) || 0;
+
+        const row = document.createElement("div");
+
+        row.className = "bar-row";
+
+        const label = document.createElement("div");
+
+        label.className = "bar-label";
+
+        const name = document.createElement("span");
+
+        name.textContent = item.label;
+
+        const number = document.createElement("span");
+
+        number.textContent = value;
+
+        label.append(name, number);
+
+        const track = document.createElement("div");
+
+        track.className = "bar-track";
+
+        const fill = document.createElement("div");
+
+        fill.className = "bar-fill " +
+            colors[index % colors.length];
+
+        fill.style.width =
+            value === 0 ? "0%" : Math.max(2, value / max * 100) + "%";
+
+        track.appendChild(fill);
+
+        row.append(label, track);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+// ==========================================
+// COMPLAINT STATUS CHART
+// ==========================================
+
+function renderStatusChart() {
+
+    const statuses = {
+
+        pending: 0,
+
+        assigned: 0,
+
+        in_progress: 0,
+
+        resolved: 0,
+
+        rejected: 0
+
+    };
+
+    complaintData.forEach(item => {
+
+        const status = String(item.status)
+            .toLowerCase()
+            .replace(/\s+/g, "_");
+
+        if (Object.prototype.hasOwnProperty.call(statuses, status)) {
+
+            statuses[status]++;
+
+        }
+
+    });
+
+    drawChart("statusChart", [
+
+        { label: "Pending", value: statuses.pending },
+
+        { label: "Assigned", value: statuses.assigned },
+
+        { label: "In Progress", value: statuses.in_progress },
+
+        { label: "Resolved", value: statuses.resolved },
+
+        { label: "Rejected", value: statuses.rejected }
+
+    ]);
+
+}
+
+
+// ==========================================
+// FEEDBACK RATING CHART
+// ==========================================
+
+function renderRatingChart() {
+
+    const distribution = {
+
+        5: 0,
+
+        4: 0,
+
+        3: 0,
+
+        2: 0,
+
+        1: 0
+
+    };
+
+    feedbackData.forEach(item => {
+
+        const rating = Number(item.rating);
+
+        if (Number.isInteger(rating) &&
+            rating >= 1 && rating <= 5) {
+
+            distribution[rating]++;
+
+        }
+
+    });
+
+    drawChart("ratingChart", [
+
+        { label: "5 Stars", value: distribution[5] },
+
+        { label: "4 Stars", value: distribution[4] },
+
+        { label: "3 Stars", value: distribution[3] },
+
+        { label: "2 Stars", value: distribution[2] },
+
+        { label: "1 Star", value: distribution[1] }
+
+    ]);
+
+    const average = feedbackData.length
+
+        ? feedbackData.reduce(
+            (sum, item) => sum + Number(item.rating), 0
+        ) / feedbackData.length
+
+        : 0;
+
+    document.getElementById("averageRating")
+        .textContent = average.toFixed(1) + " / 5";
+
+}
+
+
+// ==========================================
+// CATEGORY CHART
+// ==========================================
+
+function renderCategoryChart() {
+
+    const categories = {};
+
+    complaintData.forEach(item => {
+
+        const name = item.category || "Uncategorized";
+
+        categories[name] = (categories[name] || 0) + 1;
+
+    });
+
+    const items = Object.entries(categories).map(
+        ([label, value]) => ({ label, value })
+    );
+
+    drawChart("categoryChart", items);
+
+}
+
+
+// ==========================================
+// COMPLAINT TABLE
+// ==========================================
+
+function renderComplaintTable() {
+
+    const table = document.getElementById("complaintTable");
+
+    table.replaceChildren();
+
+    if (!complaintData.length) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 6;
+
+        cell.className = "empty";
+
+        cell.textContent = "No complaints available.";
+
+        row.appendChild(cell);
+
+        table.appendChild(row);
+
+        return;
+
+    }
+
+    complaintData.slice(0, 20).forEach(item => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+
+            "#" + item.id,
+
+            item.student_name,
+
+            item.title,
+
+            item.category,
+
+            item.status,
+
+            item.created_at
+                ? new Date(item.created_at).toLocaleDateString()
+                : "—"
+
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement("td");
+
+            if (index === 4) {
+
+                const badge = document.createElement("span");
+
+                badge.className =
+                    "badge " +
+                    String(value).toLowerCase().replace(/\s+/g, "_");
+
+                badge.textContent = safeText(value);
+
+                cell.appendChild(badge);
+
+            } else {
+
+                cell.textContent = safeText(value);
+
+            }
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// ==========================================
+// OFFICER PERFORMANCE
+// ==========================================
+
+function renderOfficerTable() {
+
+    const table = document.getElementById("officerTable");
+
+    table.replaceChildren();
+
+    const officers = {};
+
+    complaintData.forEach(item => {
+
+        if (!item.officer_name) return;
+
+        const name = item.officer_name;
+
+        if (!officers[name]) {
+
+            officers[name] = {
+                assigned: 0,
+                progress: 0,
+                resolved: 0
+            };
+
+        }
+
+        const status = String(item.status).toLowerCase();
+
+        if (status === "assigned") {
+            officers[name].assigned++;
+        }
+
+        if (status === "in_progress" || status === "in progress") {
+            officers[name].progress++;
+        }
+
+        if (status === "resolved") {
+            officers[name].resolved++;
+        }
+
+    });
+
+    const entries = Object.entries(officers);
+
+    if (!entries.length) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+
+        cell.className = "empty";
+
+        cell.textContent = "No officer complaint activity available.";
+
+        row.appendChild(cell);
+
+        table.appendChild(row);
+
+        return;
+
+    }
+
+    entries.forEach(([name, data]) => {
+
+        const row = document.createElement("tr");
+
+        [
+            name,
+            data.assigned,
+            data.progress,
+            data.resolved
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// ==========================================
+// CSV EXPORT
+// ==========================================
+
+function exportCSV() {
+
+    if (!complaintData.length && !feedbackData.length) {
+
+        alert("No report data available to export.");
+
+        return;
+
+    }
+
+    const rows = [
+
+        ["Report Type", "ID", "Student", "Roll Number",
+         "Department", "Category", "Status / Rating", "Date"]
+
+    ];
+
+    complaintData.forEach(item => {
+
+        rows.push([
+
+            "Complaint",
+
+            item.id,
+
+            item.student_name,
+
+            item.student_roll_no,
+
+            item.student_department,
+
+            item.category,
+
+            item.status,
+
+            item.created_at
+
+        ]);
+
+    });
+
+    feedbackData.forEach(item => {
+
+        rows.push([
+
+            "Feedback",
+
+            item.id,
+
+            item.student_name,
+
+            item.roll_no,
+
+            item.department,
+
+            item.category,
+
+            item.rating + " Stars",
+
+            item.created_at
+
+        ]);
+
+    });
+
+    const csv = rows.map(row =>
+
+        row.map(value =>
+
+            '"' + String(value ?? "").replace(/"/g, '""') + '"'
+
+        ).join(",")
+
+    ).join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "student-rights-ai-report.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// ==========================================
+// LOAD ALL REPORT DATA
+// ==========================================
+
+async function loadReports() {
+
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    refreshBtn.disabled = true;
+
+    refreshBtn.textContent = "Loading...";
+
+    const notice = document.getElementById("notice");
+
+    notice.className = "notice";
+
+    notice.style.display = "none";
+
+    try {
+
+        const results = await Promise.allSettled([
+
+            apiRequest("/api/admin/stats"),
+
+            apiRequest("/api/admin/students"),
+
+            apiRequest("/api/admin/officers"),
+
+            apiRequest("/api/admin/complaints"),
+
+            apiRequest("/api/admin/feedback")
+
+        ]);
+
+        const names = [
+            "Statistics",
+            "Students",
+            "Officers",
+            "Complaints",
+            "Feedback"
+        ];
+
+        const failed = [];
+
+        results.forEach((result, index) => {
+
+            if (result.status === "rejected") {
+
+                failed.push(names[index]);
+
+                console.error(
+                    names[index] + " API Error:",
+                    result.reason
+                );
+
+            }
+
+        });
+
+        const getData = index =>
+
+            results[index].status === "fulfilled"
+                ? results[index].value
+                : null;
+
+        const statsData = getData(0);
+
+        const studentsData = getData(1);
+
+        const officersData = getData(2);
+
+        const complaintsResponse = getData(3);
+
+        const feedbackResponse = getData(4);
+
+        if (!statsData && !complaintsResponse) {
+
+            throw new Error(
+                "Unable to load statistics and complaint reports."
+            );
+
+        }
+
+        const stats = statsData?.stats || {};
+
+        studentCount = studentsData?.students?.length ?? 0;
+
+        officerCount = officersData?.officers?.length ?? 0;
+
+        complaintData = complaintsResponse?.complaints || [];
+
+        feedbackData = feedbackResponse?.feedback || [];
+
+        updateStatistics(stats);
+
+        renderStatusChart();
+
+        renderRatingChart();
+
+        renderCategoryChart();
+
+        renderComplaintTable();
+
+        renderOfficerTable();
+
+        document.getElementById("lastUpdated").textContent =
+            "Last Updated: " + new Date().toLocaleString();
+
+        if (failed.length) {
+
+            notice.textContent =
+                "Some reports could not be loaded: " +
+                failed.join(", ") +
+                ". Other available reports are displayed.";
+
+            notice.className = "notice info";
+
+            notice.style.display = "block";
+
+        }
+
+    } catch (error) {
+
+        console.error("Reports Error:", error);
+
+        notice.textContent = error.message;
+
+        notice.className = "notice error";
+
+        notice.style.display = "block";
+
+    } finally {
+
+        refreshBtn.disabled = false;
+
+        refreshBtn.textContent = "↻ Refresh";
+
+    }
+
+}
+
+
+// ==========================================
+// BUTTON EVENTS
+// ==========================================
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", loadReports);
+
+document.getElementById("exportBtn")
+    .addEventListener("click", exportCSV);
+
+document.getElementById("logout")
+    .addEventListener("click", event => {
+
+        event.preventDefault();
+
+        logout();
+
+    });
+
+
+// ==========================================
+// INITIAL LOAD
+// ==========================================
+
+if (token && user && user.role === "admin") {
+
+    loadReports();
+
+}
+
+</script>
+
+<script src="/js/modern-upgrade.js"></script><script src="/js/professional-reports.js"></script><script src="/js/professional-ui.js"></script></body>
+</html>

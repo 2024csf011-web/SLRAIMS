@@ -1,0 +1,94 @@
+﻿#smartComplaint {
+    margin-top: 24px;
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(15,23,42,.07);
+}
+
+.smart-header h3 {
+    color: #1d4ed8;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+#smartComplaint input,
+#smartComplaint textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+}
+
+#smartComplaint label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#smartComplaint button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: #2563eb;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    font-weight: 600;
+}
+
+#smartComplaint button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#submitSmartComplaint {
+    background: #059669 !important;
+}
+
+#cancelDraft {
+    background: #64748b !important;
+}
+
+#draftPreview {
+    margin-top: 20px;
+    padding: 18px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+#draftPreview[hidden] {
+    display: none !important;
+}
+
+#smartStatus {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #1d4ed8;
+}
+
+html.modern-dark #smartComplaint,
+html.modern-dark #draftPreview {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+html.modern-dark #smartStatus {
+    color: #93c5fd !important;
+}
+
+@media(max-width:600px) {
+    #smartComplaint {
+        padding: 15px;
+    }
+
+    #smartComplaint button {
+        width: 100%;
+    }
+}
